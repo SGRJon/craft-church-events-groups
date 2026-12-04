@@ -3,7 +3,15 @@
   "description": "Sync Planning Center Calendar events and Groups into Craft CMS entries.",
   "type": "craft-plugin",
   "version": "1.0.0",
-  "keywords": ["craft", "craftcms", "planning center", "church", "events", "calendar", "groups"],
+  "keywords": [
+    "craft",
+    "craftcms",
+    "planning center",
+    "church",
+    "events",
+    "calendar",
+    "groups"
+  ],
   "license": "proprietary",
   "authors": [
     {
@@ -31,7 +39,8 @@
     "description": "Works with Planning Center. Pull Calendar events and Groups into Craft entries automatically.",
     "developer": "UpSkillPros",
     "developerUrl": "https://upskillpros.com",
-    "class": "upskillpros\\churchsync\\Plugin"
+    "class": "upskillpros\\churchsync\\Plugin",
+    "documentationUrl": "https://github.com/SGRJon/craft-church-events-groups/blob/main/README.md"
   },
   "config": {
     "allow-plugins": {
