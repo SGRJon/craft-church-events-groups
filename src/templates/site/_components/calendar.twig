@@ -1,0 +1,55 @@
+{#
+  Month calendar.
+  Params: month (from craft.pcoSync.month()), baseUrl (page URL the
+  previous/next links point at)
+#}
+{% include 'planning-center-sync/_components/styles' %}
+<div class="pco">
+  <nav class="pco-cal-nav" aria-label="{{ 'Change month'|t('planning-center-sync') }}">
+    <a href="{{ url(baseUrl, { view: 'month', month: month.prev }) }}">← <span>{{ 'Previous month'|t('planning-center-sync') }}</span></a>
+    <h2 id="pco-cal-title" aria-live="polite">{{ month.label }}</h2>
+    <a href="{{ url(baseUrl, { view: 'month', month: month.next }) }}"><span>{{ 'Next month'|t('planning-center-sync') }}</span> →</a>
+  </nav>
+  <table class="pco-cal" aria-labelledby="pco-cal-title">
+    <thead>
+      <tr>
+        {% for day in month.weekdays %}
+          <th scope="col"><abbr title="{{ day }}">{{ day[:3] }}</abbr></th>
+        {% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for week in month.weeks %}
+        <tr>
+          {% for day in week %}
+            {% set classes = [
+              day.inMonth ? null : 'is-outside',
+              day.isToday ? 'is-today' : null,
+              day.events|length ? 'has-events' : null,
+            ]|filter %}
+            <td{% if classes|length %} class="{{ classes|join(' ') }}"{% endif %}{% if day.isToday %} aria-current="date"{% endif %}>
+              <div class="pco-cal-day">
+                <span class="pco-cal-day-num" aria-hidden="true">{{ day.date|date('j') }}</span>
+                <span class="pco-cal-full-date" aria-hidden="true">{{ day.date|date('l, F j') }}</span>
+                <span class="pco-visually-hidden">{{ day.date|date('l, F j') }}</span>
+                {% if day.isToday %}<span class="pco-cal-today">{{ 'Today'|t('planning-center-sync') }}</span>{% endif %}
+              </div>
+              {% if day.events|length %}
+                <ul>
+                  {% for event in day.events %}
+                    <li>
+                      {% set label = event.pcoAllDay
+                        ? event.title
+                        : (event.pcoStartDate|time('short')) ~ ' ' ~ event.title %}
+                      {% if event.url %}<a href="{{ event.url }}">{{ label }}</a>{% else %}<span>{{ label }}</span>{% endif %}
+                    </li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+            </td>
+          {% endfor %}
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>

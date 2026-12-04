@@ -31,9 +31,10 @@ use yii\base\Component;
  * Safe to run again. Anything that already exists with the expected handle is
  * reused, so a second run only fills in what's missing.
  *
- * URLs: sections are created without public URLs for now. The bundled
- * templates arrive with the next release, and a URL with no template behind
- * it would just be an error page.
+ * URLs: each section gets {path}/{slug} URLs rendered by the bundled
+ * templates. An existing section that has no URLs (from an earlier version
+ * of this plugin) is given them; one that already has URLs is left exactly
+ * as the church configured it.
  */
 class SetupService extends Component
 {
@@ -107,8 +108,9 @@ class SetupService extends Component
         $eventType = $this->ensureEntryType(self::EVENT_TYPE, 'Planning Center Event', 'calendar', array_map(fn($h) => $fields[$h], self::EVENT_FIELDS), $log);
         $groupType = $this->ensureEntryType(self::GROUP_TYPE, 'Planning Center Group', 'users', array_map(fn($h) => $fields[$h], self::GROUP_FIELDS), $log);
 
-        $this->ensureSection(self::EVENTS_SECTION, 'Events', $eventType, $log);
-        $this->ensureSection(self::GROUPS_SECTION, 'Groups', $groupType, $log);
+        $settings = \upskillpros\pcosync\Plugin::getInstance()->getSettings();
+        $this->ensureSection(self::EVENTS_SECTION, 'Events', $eventType, ($settings->eventsPath ?: 'events') . '/{slug}', 'planning-center-sync/event', $log);
+        $this->ensureSection(self::GROUPS_SECTION, 'Groups', $groupType, ($settings->groupsPath ?: 'groups') . '/{slug}', 'planning-center-sync/group', $log);
 
         return $log;
     }
@@ -192,11 +194,12 @@ class SetupService extends Component
         return $entryType;
     }
 
-    private function ensureSection(string $handle, string $name, EntryType $entryType, array &$log): void
+    private function ensureSection(string $handle, string $name, EntryType $entryType, string $uriFormat, string $template, array &$log): void
     {
         $entries = Craft::$app->getEntries();
-        if ($entries->getSectionByHandle($handle) !== null) {
-            $log[] = "Section {$name} ({$handle}): already exists, reused.";
+        $existing = $entries->getSectionByHandle($handle);
+        if ($existing !== null) {
+            $this->ensureUrls($existing, $uriFormat, $template, $log);
             return;
         }
 
@@ -205,7 +208,9 @@ class SetupService extends Component
             $siteSettings[$site->id] = new Section_SiteSettings([
                 'siteId' => $site->id,
                 'enabledByDefault' => true,
-                'hasUrls' => false,
+                'hasUrls' => true,
+                'uriFormat' => $uriFormat,
+                'template' => $template,
             ]);
         }
 
@@ -225,5 +230,27 @@ class SetupService extends Component
         }
 
         $log[] = "Section {$name} ({$handle}): created.";
+    }
+
+    private function ensureUrls(Section $section, string $uriFormat, string $template, array &$log): void
+    {
+        $siteSettings = $section->getSiteSettings();
+        $hasAnyUrls = (bool)array_filter($siteSettings, fn(Section_SiteSettings $s) => $s->hasUrls);
+        if ($hasAnyUrls) {
+            $log[] = "Section {$section->name} ({$section->handle}): already exists, reused.";
+            return;
+        }
+
+        foreach ($siteSettings as $s) {
+            $s->hasUrls = true;
+            $s->uriFormat = $uriFormat;
+            $s->template = $template;
+        }
+        $section->setSiteSettings($siteSettings);
+
+        if (!Craft::$app->getEntries()->saveSection($section)) {
+            throw new RuntimeException("Couldn't turn on URLs for the {$section->name} section: " . implode(' ', $section->getFirstErrors()));
+        }
+        $log[] = "Section {$section->name} ({$section->handle}): URLs turned on.";
     }
 }

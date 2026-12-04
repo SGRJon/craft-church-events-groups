@@ -1,0 +1,39 @@
+{#
+  Events page, as a list or a month calendar (?view=month&month=2026-12).
+  Served at the "Events page path" from the plugin settings.
+  To customize, copy this file to templates/planning-center-sync/events.twig.
+#}
+{% extends craft.pcoSync.layout %}
+{% set displayMode = craft.app.request.getQueryParam('view') == 'month' ? 'month' : 'list' %}
+{% set pageUrl = craft.pcoSync.eventsUrl ?? craft.app.request.absoluteUrl|split('?')|first %}
+{% block title %}{{ 'Events'|t('planning-center-sync') }} | {{ siteName }}{% endblock %}
+{% block content %}
+{% include 'planning-center-sync/_components/styles' %}
+<div class="pco">
+  <div class="pco-toolbar">
+    <h1>{{ 'Events'|t('planning-center-sync') }}</h1>
+    <nav aria-label="{{ 'Events view'|t('planning-center-sync') }}">
+      <ul class="pco-tabs" role="list">
+        <li><a href="{{ pageUrl }}"{% if displayMode == 'list' %} aria-current="page"{% endif %}>{{ 'List'|t('planning-center-sync') }}</a></li>
+        <li><a href="{{ url(pageUrl, { view: 'month' }) }}"{% if displayMode == 'month' %} aria-current="page"{% endif %}>{{ 'Month'|t('planning-center-sync') }}</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  {% if displayMode == 'month' %}
+    {% include 'planning-center-sync/_components/calendar' with {
+      month: craft.pcoSync.month(craft.app.request.getQueryParam('month')),
+      baseUrl: pageUrl,
+    } only %}
+  {% else %}
+    {% paginate craft.pcoSync.upcomingEvents().limit(20) as pageInfo, events %}
+    {% include 'planning-center-sync/_components/event-list' with { events: events, headingLevel: 2 } only %}
+    {% if pageInfo.totalPages > 1 %}
+      <nav class="pco-pager" aria-label="{{ 'More events'|t('planning-center-sync') }}">
+        {% if pageInfo.prevUrl %}<a href="{{ pageInfo.prevUrl }}">← {{ 'Sooner events'|t('planning-center-sync') }}</a>{% else %}<span></span>{% endif %}
+        {% if pageInfo.nextUrl %}<a href="{{ pageInfo.nextUrl }}">{{ 'Later events'|t('planning-center-sync') }} →</a>{% endif %}
+      </nav>
+    {% endif %}
+  {% endif %}
+</div>
+{% endblock %}

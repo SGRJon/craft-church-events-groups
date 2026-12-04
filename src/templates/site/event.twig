@@ -1,0 +1,46 @@
+{#
+  Single event page. Craft routes event entries here.
+  To customize, copy this file to templates/planning-center-sync/event.twig
+  in your site. Craft uses your copy instead of this one.
+#}
+{% extends craft.pcoSync.layout %}
+{% block title %}{{ entry.title }} | {{ siteName }}{% endblock %}
+{% block content %}
+{% include 'planning-center-sync/_components/styles' %}
+<article class="pco pco-detail">
+  {% if craft.pcoSync.eventsUrl %}
+    <a class="pco-back" href="{{ craft.pcoSync.eventsUrl }}">← {{ 'All events'|t('planning-center-sync') }}</a>
+  {% endif %}
+  {% if entry.pcoImageUrl %}
+    <img class="pco-detail-image" src="{{ entry.pcoImageUrl }}" alt="">
+  {% endif %}
+  <h1>
+    {{ entry.title }}
+    {% if entry.pcoFeatured %}<span class="pco-badge">{{ 'Featured'|t('planning-center-sync') }}</span>{% endif %}
+  </h1>
+  <div class="pco-meta">
+    <p><time datetime="{{ craft.pcoSync.isoStart(entry) }}">{{ craft.pcoSync.when(entry) }}</time></p>
+    {% if entry.pcoRecurrence %}<p>{{ 'Repeats:'|t('planning-center-sync') }} {{ entry.pcoRecurrence }}</p>{% endif %}
+    {% if entry.pcoLocation %}<p>{{ entry.pcoLocation }}</p>{% endif %}
+  </div>
+
+  {% if entry.pcoDescription %}
+    {# Purified: the HTML comes from Planning Center, and script or event
+       handler attributes must never reach the church's public page. #}
+    <div class="pco-description">{{ entry.pcoDescription|purify }}</div>
+  {% elseif entry.pcoSummary %}
+    <p class="pco-description">{{ entry.pcoSummary }}</p>
+  {% endif %}
+
+  {% if entry.pcoRegistrationUrl or entry.pcoChurchCenterUrl %}
+    <div class="pco-actions">
+      {% if entry.pcoRegistrationUrl %}
+        <a class="pco-button" href="{{ entry.pcoRegistrationUrl }}">{{ 'Register'|t('planning-center-sync') }}<span class="pco-visually-hidden"> {{ 'for'|t('planning-center-sync') }} {{ entry.title }}</span></a>
+      {% endif %}
+      {% if entry.pcoChurchCenterUrl %}
+        <a class="pco-button is-secondary" href="{{ entry.pcoChurchCenterUrl }}">{{ 'View in Church Center'|t('planning-center-sync') }}</a>
+      {% endif %}
+    </div>
+  {% endif %}
+</article>
+{% endblock %}

@@ -39,6 +39,22 @@ class Settings extends Model
      */
     public int $eventDaysAhead = 180;
 
+    /**
+     * The site's own layout template for the bundled pages to extend, e.g.
+     * "_layout". It must define a "content" block. Blank uses the plugin's
+     * own minimal layout, which is fine for trying things out but won't carry
+     * the church's header and footer.
+     */
+    public string $layoutTemplate = '';
+
+    /**
+     * URL paths for the listing pages. Blank turns that page off, for sites
+     * that build their own listing from the bundled components instead.
+     * An existing entry at the same URI always wins over these routes.
+     */
+    public string $eventsPath = 'events';
+    public string $groupsPath = 'groups';
+
     public function getParsedAppId(): string
     {
         return self::parse($this->appId);
@@ -62,6 +78,9 @@ class Settings extends Model
             'secret' => 'Secret',
             'useSampleData' => 'Use sample data',
             'eventDaysAhead' => 'Days ahead',
+            'layoutTemplate' => 'Layout template',
+            'eventsPath' => 'Events page path',
+            'groupsPath' => 'Groups page path',
         ];
     }
 
@@ -71,6 +90,11 @@ class Settings extends Model
             [['appId', 'secret'], 'trim'],
             [['useSampleData'], 'boolean'],
             [['eventDaysAhead'], 'integer', 'min' => 7, 'max' => 730],
+            [['layoutTemplate', 'eventsPath', 'groupsPath'], 'trim'],
+            [['eventsPath', 'groupsPath'], 'filter', 'filter' => fn($v) => trim((string)$v, '/')],
+            [['eventsPath', 'groupsPath'], 'match', 'pattern' => '#^[a-z0-9\-_/]*$#',
+                'message' => '{attribute} can only use lowercase letters, numbers, dashes and slashes.'],
+            [['layoutTemplate'], 'validateLayout'],
             [['appId', 'secret'], 'validateCredential', 'skipOnEmpty' => false],
         ];
     }
@@ -104,6 +128,14 @@ class Settings extends Model
                 $attribute,
                 "{$raw} isn't set on this server. Add it to your .env file, or check the spelling.",
             );
+        }
+    }
+
+    public function validateLayout(string $attribute): void
+    {
+        $template = $this->$attribute;
+        if ($template !== '' && !\Craft::$app->getView()->doesTemplateExist($template, \craft\web\View::TEMPLATE_MODE_SITE)) {
+            $this->addError($attribute, "There's no template called \"{$template}\" in your templates folder. Check the spelling, or leave this blank.");
         }
     }
 

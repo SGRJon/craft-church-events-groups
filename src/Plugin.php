@@ -6,6 +6,11 @@ use Craft;
 use craft\base\Model;
 use craft\base\Plugin as BasePlugin;
 use craft\events\RegisterComponentTypesEvent;
+use craft\events\RegisterTemplateRootsEvent;
+use craft\events\RegisterUrlRulesEvent;
+use craft\web\twig\variables\CraftVariable;
+use craft\web\UrlManager;
+use craft\web\View;
 use craft\services\Utilities;
 use upskillpros\pcosync\api\PlanningCenterClient;
 use upskillpros\pcosync\api\transports\HttpTransport;
@@ -14,6 +19,7 @@ use upskillpros\pcosync\models\Settings;
 use upskillpros\pcosync\services\SetupService;
 use upskillpros\pcosync\services\SyncService;
 use upskillpros\pcosync\utilities\SyncUtility;
+use upskillpros\pcosync\variables\PcoSyncVariable;
 use yii\base\Event;
 
 /**
@@ -62,6 +68,31 @@ class Plugin extends BasePlugin
 
         Event::on(Utilities::class, Utilities::EVENT_REGISTER_UTILITIES, function(RegisterComponentTypesEvent $event) {
             $event->types[] = SyncUtility::class;
+        });
+
+        // Front-end templates live under the "planning-center-sync/" prefix.
+        // Craft checks the site's own templates folder first, so a church
+        // overrides any of them by copying the file, never by editing ours.
+        Event::on(View::class, View::EVENT_REGISTER_SITE_TEMPLATE_ROOTS, function(RegisterTemplateRootsEvent $event) {
+            $event->roots['planning-center-sync'] = __DIR__ . '/templates/site';
+        });
+
+        Event::on(CraftVariable::class, CraftVariable::EVENT_INIT, function(\yii\base\Event $event) {
+            /** @var CraftVariable $variable */
+            $variable = $event->sender;
+            $variable->set('pcoSync', PcoSyncVariable::class);
+        });
+
+        // Listing pages. Craft matches entry URIs before these rules, so a
+        // church that already has its own page at /events keeps it.
+        Event::on(UrlManager::class, UrlManager::EVENT_REGISTER_SITE_URL_RULES, function(RegisterUrlRulesEvent $event) {
+            $settings = $this->getSettings();
+            if ($settings->eventsPath !== '') {
+                $event->rules[$settings->eventsPath] = ['template' => 'planning-center-sync/events'];
+            }
+            if ($settings->groupsPath !== '') {
+                $event->rules[$settings->groupsPath] = ['template' => 'planning-center-sync/groups'];
+            }
         });
     }
 

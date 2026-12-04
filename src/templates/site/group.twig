@@ -1,0 +1,39 @@
+{#
+  Single group page. Craft routes group entries here.
+  To customize, copy this file to templates/planning-center-sync/group.twig
+  in your site.
+#}
+{% extends craft.pcoSync.layout %}
+{% block title %}{{ entry.title }} | {{ siteName }}{% endblock %}
+{% block content %}
+{% include 'planning-center-sync/_components/styles' %}
+<article class="pco pco-detail">
+  {% if craft.pcoSync.groupsUrl %}
+    <a class="pco-back" href="{{ craft.pcoSync.groupsUrl }}">← {{ 'All groups'|t('planning-center-sync') }}</a>
+  {% endif %}
+  {% if entry.pcoImageUrl %}
+    <img class="pco-detail-image" src="{{ entry.pcoImageUrl }}" alt="">
+  {% endif %}
+  <h1>{{ entry.title }}</h1>
+  <div class="pco-meta">
+    {% if entry.pcoGroupType %}<p>{{ entry.pcoGroupType }}</p>{% endif %}
+    {% if entry.pcoSchedule %}<p>{{ entry.pcoSchedule }}</p>{% endif %}
+    <p>{{ entry.pcoIsOnline ? 'Meets online'|t('planning-center-sync') : 'Meets in person'|t('planning-center-sync') }}</p>
+  </div>
+
+  {% if entry.pcoDescription %}
+    <div class="pco-description">{{ entry.pcoDescription|purify }}</div>
+  {% endif %}
+
+  <div class="pco-actions">
+    {% if entry.pcoChurchCenterUrl %}
+      <a class="pco-button" href="{{ entry.pcoChurchCenterUrl }}">{{ 'Learn more and join'|t('planning-center-sync') }}</a>
+    {% endif %}
+    {% if entry.pcoContactEmail %}
+      {# Planning Center allows several addresses, comma-separated. Use the first. #}
+      {% set email = entry.pcoContactEmail|split(',')|first|trim %}
+      <a class="pco-button is-secondary" href="mailto:{{ email }}">{{ 'Email the group leader'|t('planning-center-sync') }}</a>
+    {% endif %}
+  </div>
+</article>
+{% endblock %}

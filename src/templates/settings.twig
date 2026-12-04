@@ -51,6 +51,38 @@
 
 <hr>
 
+<h2>{{ 'Front end'|t('planning-center-sync') }}</h2>
+
+{{ forms.textField({
+  label: 'Layout template'|t('planning-center-sync'),
+  instructions: 'Your site’s layout template, for example `_layout`. It needs a `content` block. Leave blank to use a simple built-in layout.'|t('planning-center-sync'),
+  id: 'layoutTemplate',
+  name: 'layoutTemplate',
+  value: settings.layoutTemplate,
+  placeholder: '_layout',
+  errors: settings.getErrors('layoutTemplate'),
+}) }}
+
+{{ forms.textField({
+  label: 'Events page path'|t('planning-center-sync'),
+  instructions: 'Where the events list lives, for example `events`. Leave blank to turn the page off.'|t('planning-center-sync'),
+  id: 'eventsPath',
+  name: 'eventsPath',
+  value: settings.eventsPath,
+  errors: settings.getErrors('eventsPath'),
+}) }}
+
+{{ forms.textField({
+  label: 'Groups page path'|t('planning-center-sync'),
+  instructions: 'Where the groups list lives, for example `groups`. Leave blank to turn the page off.'|t('planning-center-sync'),
+  id: 'groupsPath',
+  name: 'groupsPath',
+  value: settings.groupsPath,
+  errors: settings.getErrors('groupsPath'),
+}) }}
+
+<hr>
+
 {{ forms.lightswitchField({
   label: 'Use sample data'|t('planning-center-sync'),
   instructions: 'Show a fictional church’s events and groups instead of your Planning Center data. Useful for building templates before you have a token. Turn this off before your site goes live.'|t('planning-center-sync'),

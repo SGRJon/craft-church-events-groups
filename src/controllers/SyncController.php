@@ -41,9 +41,9 @@ class SyncController extends Controller
             return $this->asFailure($e->getMessage());
         }
 
-        $created = count(array_filter($log, fn($l) => str_ends_with($l, 'created.')));
+        $created = count(array_filter($log, fn($l) => str_ends_with($l, 'created.') || str_ends_with($l, 'URLs turned on.')));
         return $this->asSuccess($created
-            ? "Setup finished. Created {$created} items. Commit the project config changes so they reach your live site."
+            ? "Setup finished. Created or updated {$created} items. Commit the project config changes so they reach your live site."
             : 'Setup was already complete. Nothing changed.');
     }
 }

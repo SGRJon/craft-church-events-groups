@@ -12,3 +12,7 @@
 - Events or groups that stop being public in Planning Center are disabled, not deleted, and re-enabled if they come back. Entries disabled or trashed by hand are left alone.
 - "Days ahead" setting for how far ahead to sync events.
 - Recent sync history on the utility page.
+- Front-end pages: events list, month calendar, event detail, groups list with type and online/in-person filters, and group detail.
+- Reusable components (`event-list`, `calendar`, `group-list` and cards) for building your own pages, plus `craft.pcoSync` helpers.
+- Styling through `--pco-*` CSS variables, at zero specificity so your own CSS always wins.
+- Settings for the layout template and the events and groups page paths.

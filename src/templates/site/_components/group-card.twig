@@ -1,0 +1,21 @@
+{#
+  One group in a list.
+  Params: group (Entry), headingLevel (default 3)
+#}
+{% include 'planning-center-sync/_components/styles' %}
+{% set h = 'h' ~ (headingLevel ?? 3) %}
+<article class="pco-card{{ group.pcoImageUrl ? ' has-image' }}">
+  {% if group.pcoImageUrl %}
+    <img src="{{ group.pcoImageUrl }}" alt="" loading="lazy" width="320" height="180">
+  {% endif %}
+  <div>
+    <{{ h }}>
+      {% if group.url %}<a href="{{ group.url }}">{{ group.title }}</a>{% else %}{{ group.title }}{% endif %}
+    </{{ h }}>
+    <div class="pco-meta">
+      {% if group.pcoGroupType %}<p>{{ group.pcoGroupType }}</p>{% endif %}
+      {% if group.pcoSchedule %}<p>{{ group.pcoSchedule }}</p>{% endif %}
+      <p>{{ group.pcoIsOnline ? 'Meets online'|t('planning-center-sync') : 'Meets in person'|t('planning-center-sync') }}</p>
+    </div>
+  </div>
+</article>

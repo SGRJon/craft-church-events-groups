@@ -1,0 +1,50 @@
+{#
+  Groups page with filters. Served at the "Groups page path" from the
+  plugin settings. Filters are a plain GET form, so they work without
+  JavaScript and the filtered page can be bookmarked or shared.
+  To customize, copy this file to templates/planning-center-sync/groups.twig.
+#}
+{% extends craft.pcoSync.layout %}
+{% set types = craft.pcoSync.groupTypes() %}
+{% set type = craft.app.request.getQueryParam('type') %}
+{% set type = type in types ? type : null %}
+{% set where = craft.app.request.getQueryParam('where') %}
+{% set where = where in ['online', 'in-person'] ? where : null %}
+{% block title %}{{ 'Groups'|t('planning-center-sync') }} | {{ siteName }}{% endblock %}
+{% block content %}
+{% include 'planning-center-sync/_components/styles' %}
+<div class="pco">
+  <div class="pco-toolbar">
+    <h1>{{ 'Groups'|t('planning-center-sync') }}</h1>
+    <form method="get" role="search" aria-label="{{ 'Filter groups'|t('planning-center-sync') }}">
+      {% if types|length > 1 %}
+        <label>
+          {{ 'Type'|t('planning-center-sync') }}
+          <select name="type">
+            <option value="">{{ 'All types'|t('planning-center-sync') }}</option>
+            {% for t in types %}
+              <option value="{{ t }}"{% if t == type %} selected{% endif %}>{{ t }}</option>
+            {% endfor %}
+          </select>
+        </label>
+      {% endif %}
+      <label>
+        {{ 'Where'|t('planning-center-sync') }}
+        <select name="where">
+          <option value="">{{ 'Online or in person'|t('planning-center-sync') }}</option>
+          <option value="in-person"{% if where == 'in-person' %} selected{% endif %}>{{ 'In person'|t('planning-center-sync') }}</option>
+          <option value="online"{% if where == 'online' %} selected{% endif %}>{{ 'Online'|t('planning-center-sync') }}</option>
+        </select>
+      </label>
+      <button type="submit" class="pco-button">{{ 'Show groups'|t('planning-center-sync') }}</button>
+    </form>
+  </div>
+
+  {% set groups = craft.pcoSync.groups({
+    type: type,
+    online: where == 'online' ? true : (where == 'in-person' ? false : null),
+  }).all() %}
+  <p class="pco-visually-hidden" role="status">{{ '{count} groups'|t('planning-center-sync', { count: groups|length }) }}</p>
+  {% include 'planning-center-sync/_components/group-list' with { groups: groups, headingLevel: 2 } only %}
+</div>
+{% endblock %}

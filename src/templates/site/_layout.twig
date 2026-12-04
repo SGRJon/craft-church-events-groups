@@ -1,0 +1,22 @@
+{#
+  Fallback layout, used only when no layout template is set in the plugin
+  settings. Good enough to try the plugin. A real site should point the
+  setting at its own layout so these pages get the church's header and footer.
+#}
+<!DOCTYPE html>
+<html lang="{{ currentSite.language }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ siteName }}{% endblock %}</title>
+  <style>
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.5; color: #1d2329; background: #fff; }
+    .pco-shell { max-width: 64rem; margin-inline: auto; padding: 1.5rem 1rem 4rem; }
+  </style>
+</head>
+<body>
+  <main class="pco-shell" id="main">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

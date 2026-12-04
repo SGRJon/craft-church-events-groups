@@ -1,0 +1,84 @@
+{#
+  Plugin styles, registered once per page however many components include
+  this. Every color, radius and spacing value is a --pco-* custom property, so
+  a church can match its brand by setting a few variables in its own CSS
+  instead of overriding selectors:
+
+    :root { --pco-accent: #8a1c1c; --pco-radius: 0; }
+
+  Wrapped in :where() to keep specificity at zero, so any rule in the
+  church's own stylesheet wins without !important.
+#}
+{% set css %}
+:root {
+  --pco-accent: #1f5c99;
+  --pco-accent-contrast: #fff;
+  --pco-text: inherit;
+  --pco-muted: #55606b;
+  --pco-border: #d5dbe1;
+  --pco-surface: #f6f8fa;
+  --pco-radius: 8px;
+  --pco-gap: 1rem;
+  --pco-focus: #b4530a;
+}
+:where(.pco) { color: var(--pco-text); }
+:where(.pco) *, :where(.pco) *::before, :where(.pco) *::after { box-sizing: border-box; }
+:where(.pco) a:focus-visible, :where(.pco) button:focus-visible, :where(.pco) select:focus-visible, :where(.pco) input:focus-visible {
+  outline: 3px solid var(--pco-focus); outline-offset: 2px;
+}
+:where(.pco-visually-hidden) { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+:where(.pco-list) { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--pco-gap); }
+:where(.pco-card) { display: grid; grid-template-columns: 1fr; gap: .75rem; border: 1px solid var(--pco-border); border-radius: var(--pco-radius); padding: 1rem; background: #fff; }
+@media (min-width: 40rem) { :where(.pco-card.has-image) { grid-template-columns: 10rem 1fr; } }
+:where(.pco-card img) { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: calc(var(--pco-radius) / 2); }
+:where(.pco-card h2, .pco-card h3) { margin: 0; font-size: 1.15rem; line-height: 1.3; }
+:where(.pco-card h2 a, .pco-card h3 a) { color: inherit; }
+:where(.pco-meta) { margin: .25rem 0 0; color: var(--pco-muted); font-size: .95rem; }
+:where(.pco-meta p) { margin: 0; }
+:where(.pco-badge) { display: inline-block; margin-left: .4rem; padding: 0 .45rem; border: 1px solid currentColor; border-radius: 999px; font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .03em; vertical-align: middle; color: var(--pco-accent); }
+:where(.pco-button) { display: inline-block; padding: .55rem 1rem; border-radius: var(--pco-radius); background: var(--pco-accent); color: var(--pco-accent-contrast); text-decoration: none; font-weight: 600; border: 2px solid var(--pco-accent); }
+:where(.pco-button.is-secondary) { background: transparent; color: var(--pco-accent); }
+:where(.pco-actions) { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.25rem; }
+:where(.pco-toolbar) { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--pco-gap); margin-bottom: 1.5rem; }
+:where(.pco-toolbar form) { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem; }
+:where(.pco-toolbar label) { display: grid; gap: .2rem; font-size: .9rem; font-weight: 600; }
+:where(.pco-toolbar select) { font: inherit; padding: .4rem .5rem; border: 1px solid var(--pco-border); border-radius: calc(var(--pco-radius) / 2); background: #fff; }
+:where(.pco-tabs) { display: flex; gap: .25rem; margin: 0; padding: 0; list-style: none; }
+:where(.pco-tabs a) { display: block; padding: .4rem .9rem; border: 1px solid var(--pco-border); border-radius: var(--pco-radius); color: inherit; text-decoration: none; }
+:where(.pco-tabs a[aria-current="page"]) { background: var(--pco-accent); border-color: var(--pco-accent); color: var(--pco-accent-contrast); font-weight: 700; }
+:where(.pco-empty) { padding: 1.5rem; border: 1px dashed var(--pco-border); border-radius: var(--pco-radius); color: var(--pco-muted); text-align: center; }
+:where(.pco-detail-image) { width: 100%; max-height: 24rem; object-fit: cover; border-radius: var(--pco-radius); margin-bottom: 1.25rem; }
+:where(.pco-detail h1) { margin: 0 0 .25rem; line-height: 1.2; }
+:where(.pco-description) { margin-top: 1.5rem; }
+:where(.pco-back) { display: inline-block; margin-bottom: 1rem; }
+:where(.pco-pager) { display: flex; justify-content: space-between; margin-top: 1.5rem; }
+
+/* Month calendar. A real table, so screen readers announce weekday and date. */
+:where(.pco-cal-nav) { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: .75rem; }
+:where(.pco-cal-nav h2) { margin: 0; font-size: 1.3rem; }
+:where(.pco-cal) { width: 100%; border-collapse: collapse; table-layout: fixed; }
+:where(.pco-cal th) { padding: .4rem; font-size: .85rem; text-align: left; color: var(--pco-muted); border-bottom: 2px solid var(--pco-border); }
+:where(.pco-cal td) { height: 6.5rem; padding: .35rem; vertical-align: top; border: 1px solid var(--pco-border); }
+:where(.pco-cal td.is-outside) { background: var(--pco-surface); color: var(--pco-muted); }
+:where(.pco-cal td.is-today) { box-shadow: inset 0 0 0 3px var(--pco-accent); }
+:where(.pco-cal-day) { display: flex; justify-content: space-between; font-size: .85rem; font-weight: 600; }
+:where(.pco-cal-today) { font-size: .7rem; text-transform: uppercase; color: var(--pco-accent); }
+:where(.pco-cal ul) { list-style: none; margin: .25rem 0 0; padding: 0; display: grid; gap: .2rem; }
+:where(.pco-cal li a) { display: block; padding: .1rem .3rem; border-left: 3px solid var(--pco-accent); background: var(--pco-surface); font-size: .8rem; line-height: 1.25; color: inherit; text-decoration: none; overflow-wrap: anywhere; }
+:where(.pco-cal li a:hover) { text-decoration: underline; }
+:where(.pco-cal-full-date) { display: none; }
+
+/* Narrow screens: the grid becomes an agenda of only the days that have events. */
+@media (max-width: 40rem) {
+  :where(.pco-cal, .pco-cal tbody, .pco-cal tr, .pco-cal td) { display: block; width: auto; height: auto; }
+  :where(.pco-cal thead) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  :where(.pco-cal td) { border-width: 0 0 1px; padding: .6rem 0; }
+  :where(.pco-cal td:not(.has-events)) { display: none; }
+  :where(.pco-cal td.is-today) { box-shadow: none; border-left: 4px solid var(--pco-accent); padding-left: .5rem; }
+  :where(.pco-cal-full-date) { display: inline; }
+  :where(.pco-cal-day-num) { display: none; }
+  :where(.pco-cal li a) { font-size: .95rem; padding: .3rem .5rem; }
+}
+{% endset %}
+{# craft.app.view, not the bare "view" global: a page that sets its own "view" variable (common for list/grid toggles) would otherwise break this. #}
+{% do craft.app.view.registerCss(css, [], 'pco-sync') %}

@@ -1,0 +1,21 @@
+{#
+  A list of events. Use it anywhere, e.g. "next 3 events" on a homepage:
+
+    {% include 'planning-center-sync/_components/event-list' with {
+      events: craft.pcoSync.upcomingEvents({ limit: 3 }).all(),
+    } %}
+
+  Params: events (Entry[]), headingLevel (default 3), emptyText
+#}
+{% include 'planning-center-sync/_components/styles' %}
+<div class="pco">
+  {% if events|length %}
+    <ul class="pco-list" role="list">
+      {% for event in events %}
+        <li>{% include 'planning-center-sync/_components/event-card' with { event: event, headingLevel: headingLevel ?? 3 } only %}</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="pco-empty">{{ emptyText ?? 'No upcoming events right now. Check back soon.'|t('planning-center-sync') }}</p>
+  {% endif %}
+</div>

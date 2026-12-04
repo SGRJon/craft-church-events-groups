@@ -17,11 +17,7 @@
         "direct_messages_enabled": true,
         "events_listed": true,
         "events_visibility": "members",
-        "header_image": {
-          "thumbnail": "https://images.example.test/pco/groups/4001-thumb.jpg",
-          "medium": "https://images.example.test/pco/groups/4001-medium.jpg",
-          "original": "https://images.example.test/pco/groups/4001.jpg"
-        },
+        "header_image": {},
         "leader_name_visible_on_public_page": true,
         "leaders_can_search_people_database": false,
         "location_type_preference": "physical",
@@ -67,11 +63,7 @@
         "direct_messages_enabled": true,
         "events_listed": true,
         "events_visibility": "members",
-        "header_image": {
-          "thumbnail": "https://images.example.test/pco/groups/4002-thumb.jpg",
-          "medium": "https://images.example.test/pco/groups/4002-medium.jpg",
-          "original": "https://images.example.test/pco/groups/4002.jpg"
-        },
+        "header_image": {},
         "leader_name_visible_on_public_page": true,
         "leaders_can_search_people_database": false,
         "location_type_preference": "physical",
@@ -163,11 +155,7 @@
         "direct_messages_enabled": true,
         "events_listed": true,
         "events_visibility": "members",
-        "header_image": {
-          "thumbnail": "https://images.example.test/pco/groups/4004-thumb.jpg",
-          "medium": "https://images.example.test/pco/groups/4004-medium.jpg",
-          "original": "https://images.example.test/pco/groups/4004.jpg"
-        },
+        "header_image": {},
         "leader_name_visible_on_public_page": true,
         "leaders_can_search_people_database": false,
         "location_type_preference": "physical",
@@ -213,11 +201,7 @@
         "direct_messages_enabled": true,
         "events_listed": false,
         "events_visibility": "members",
-        "header_image": {
-          "thumbnail": "https://images.example.test/pco/groups/4005-thumb.jpg",
-          "medium": "https://images.example.test/pco/groups/4005-medium.jpg",
-          "original": "https://images.example.test/pco/groups/4005.jpg"
-        },
+        "header_image": {},
         "leader_name_visible_on_public_page": true,
         "leaders_can_search_people_database": false,
         "location_type_preference": "physical",
@@ -263,11 +247,7 @@
         "direct_messages_enabled": true,
         "events_listed": true,
         "events_visibility": "members",
-        "header_image": {
-          "thumbnail": "https://images.example.test/pco/groups/4006-thumb.jpg",
-          "medium": "https://images.example.test/pco/groups/4006-medium.jpg",
-          "original": "https://images.example.test/pco/groups/4006.jpg"
-        },
+        "header_image": {},
         "leader_name_visible_on_public_page": true,
         "leaders_can_search_people_database": false,
         "location_type_preference": "physical",
@@ -313,11 +293,7 @@
         "direct_messages_enabled": true,
         "events_listed": false,
         "events_visibility": "members",
-        "header_image": {
-          "thumbnail": "https://images.example.test/pco/groups/4007-thumb.jpg",
-          "medium": "https://images.example.test/pco/groups/4007-medium.jpg",
-          "original": "https://images.example.test/pco/groups/4007.jpg"
-        },
+        "header_image": {},
         "leader_name_visible_on_public_page": true,
         "leaders_can_search_people_database": false,
         "location_type_preference": "physical",
@@ -363,11 +339,7 @@
         "direct_messages_enabled": true,
         "events_listed": true,
         "events_visibility": "members",
-        "header_image": {
-          "thumbnail": "https://images.example.test/pco/groups/4008-thumb.jpg",
-          "medium": "https://images.example.test/pco/groups/4008-medium.jpg",
-          "original": "https://images.example.test/pco/groups/4008.jpg"
-        },
+        "header_image": {},
         "leader_name_visible_on_public_page": true,
         "leaders_can_search_people_database": false,
         "location_type_preference": "physical",

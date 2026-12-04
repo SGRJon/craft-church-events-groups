@@ -1,0 +1,16 @@
+{#
+  A list of groups.
+  Params: groups (Entry[]), headingLevel (default 3), emptyText
+#}
+{% include 'planning-center-sync/_components/styles' %}
+<div class="pco">
+  {% if groups|length %}
+    <ul class="pco-list" role="list">
+      {% for group in groups %}
+        <li>{% include 'planning-center-sync/_components/group-card' with { group: group, headingLevel: headingLevel ?? 3 } only %}</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="pco-empty">{{ emptyText ?? 'No groups match. Try a different filter.'|t('planning-center-sync') }}</p>
+  {% endif %}
+</div>
