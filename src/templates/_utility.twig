@@ -1,0 +1,76 @@
+{#
+  Status is always spelled out in words ([OK], [FAILED], [RUNNING]),
+  never shown by color alone.
+#}
+{% set handle = 'planning-center-sync' %}
+
+{% if settings.useSampleData %}
+  <p class="warning">{{ 'Sample data is on. Syncing will fill these sections with a fictional church’s events and groups. Turn it off in the plugin settings before your site goes live.'|t(handle) }}</p>
+{% endif %}
+
+<h2>{{ '1. Set up sections'|t(handle) }}</h2>
+{% if isSetUp %}
+  <p>[OK] {{ 'The Events and Groups sections exist.'|t(handle) }}</p>
+{% elseif not isAdmin %}
+  <p>{{ 'An admin needs to run setup first.'|t(handle) }}</p>
+{% elseif not allowAdminChanges %}
+  <p>{{ 'This environment doesn’t allow schema changes. Run setup on your local or development site, then deploy the project config.'|t(handle) }}</p>
+{% else %}
+  <p>{{ 'Creates an Events section and a Groups section with the fields the sync fills in. Nothing is created until you press the button. Safe to run again.'|t(handle) }}</p>
+  <form method="post" accept-charset="UTF-8">
+    {{ csrfInput() }}
+    {{ actionInput('planning-center-sync/sync/setup') }}
+    <button type="submit" class="btn submit">{{ 'Create sections and fields'|t(handle) }}</button>
+  </form>
+{% endif %}
+
+<hr>
+
+<h2>{{ '2. Sync'|t(handle) }}</h2>
+{% if isSetUp %}
+  <p>{{ 'Pulls public events and groups from Planning Center now. For automatic updates, ask your host to run this command every hour:'|t(handle) }}</p>
+  <p><code>php craft planning-center-sync/sync</code></p>
+  <form method="post" accept-charset="UTF-8">
+    {{ csrfInput() }}
+    {{ actionInput('planning-center-sync/sync/run') }}
+    <button type="submit" class="btn submit">{{ 'Sync now'|t(handle) }}</button>
+    <label style="margin-left: 1em;">
+      <input type="checkbox" name="force" value="1">
+      {{ 'Rewrite every entry, even unchanged ones'|t(handle) }}
+    </label>
+  </form>
+{% else %}
+  <p>{{ 'Available after setup.'|t(handle) }}</p>
+{% endif %}
+
+<hr>
+
+<h2>{{ 'Recent syncs'|t(handle) }}</h2>
+{% if runs|length %}
+  <table class="data fullwidth">
+    <thead>
+      <tr>
+        <th scope="col">{{ 'Started'|t(handle) }}</th>
+        <th scope="col">{{ 'Result'|t(handle) }}</th>
+        <th scope="col">{{ 'From'|t(handle) }}</th>
+        <th scope="col">{{ 'Details'|t(handle) }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for run in runs %}
+        <tr>
+          <td>{{ run.startedAt|datetime('short') }}</td>
+          <td>
+            {% if not run.finished %}[RUNNING]
+            {% elseif run.success %}[OK]
+            {% else %}<strong>[FAILED]</strong>{% endif %}
+          </td>
+          <td>{{ {cp: 'Control panel', console: 'Command line', queue: 'Queue'}[run.source] ?? run.source }}</td>
+          <td>{{ run.message }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <p>{{ 'No syncs yet.'|t(handle) }}</p>
+{% endif %}

@@ -2,7 +2,7 @@
 
 Pulls events from Planning Center Calendar and groups from Planning Center Groups into Craft entries, so church staff stop copying events by hand.
 
-> Status: in development. Reads from Planning Center and previews what would sync. Writing into Craft entries, templates and full docs are coming.
+> Status: in development. Setup and sync work. Front-end templates and full docs are coming.
 
 ## Requirements
 
@@ -23,6 +23,26 @@ Pulls events from Planning Center Calendar and groups from Planning Center Group
 3. In Craft, go to **Settings → Plugins → Planning Center Sync** and enter `$PCO_APP_ID` and `$PCO_SECRET`.
 
 Enter the variable names, not the values themselves. Craft saves plugin settings in project config files, which usually go into git.
+
+4. Make sure your Craft site's time zone (Settings → General) matches your church's. Event times are shown in that time zone.
+5. Go to **Utilities → Planning Center Sync**, press **Create sections and fields**, then **Sync now**. Setup changes project config, so commit those files and deploy them like any other schema change.
+
+## Keeping it up to date
+
+Ask your host to run this every hour:
+
+```
+php craft planning-center-sync/sync
+```
+
+Options: `--only=events` or `--only=groups`, and `--force` to rewrite every entry even if nothing changed. The command exits non-zero if anything failed, so cron monitoring will notice.
+
+## How syncing works
+
+- Planning Center is the source of truth. Edit events and groups there. Changes made to synced entries in Craft are replaced at the next sync.
+- If something stops being public in Planning Center, its entry is **disabled**, not deleted. If it becomes public again, the sync turns it back on.
+- If you disable an entry yourself, the sync leaves it disabled. If you move an entry to the trash, the sync won't recreate it.
+- Past events stay in Craft as a record.
 
 ## What counts as public
 

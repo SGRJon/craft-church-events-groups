@@ -88,9 +88,9 @@ class PlanningCenterClient
                     location: self::blankToNull($a['location'] ?? null),
                     summary: self::blankToNull($event['summary'] ?? null),
                     descriptionHtml: self::blankToNull($event['description'] ?? null),
-                    imageUrl: self::blankToNull($event['image_url'] ?? null),
-                    churchCenterUrl: self::blankToNull($a['church_center_url'] ?? null),
-                    registrationUrl: self::blankToNull($event['registration_url'] ?? null),
+                    imageUrl: self::safeUrl($event['image_url'] ?? null),
+                    churchCenterUrl: self::safeUrl($a['church_center_url'] ?? null),
+                    registrationUrl: self::safeUrl($event['registration_url'] ?? null),
                     featured: (bool)($event['featured'] ?? false),
                     recurrenceDescription: self::blankToNull($a['compact_recurrence_description'] ?? null),
                     updatedAt: self::latest($a['updated_at'] ?? null, $event['updated_at'] ?? null),
@@ -139,11 +139,11 @@ class PlanningCenterClient
                     // Respect the group leader's choice to hide the meeting time.
                     schedule: ($a['publicly_display_meeting_schedule'] ?? true) ? self::blankToNull($a['schedule'] ?? null) : null,
                     groupTypeName: $typeId !== null ? self::blankToNull($types[$typeId]['name'] ?? null) : null,
-                    imageUrl: is_array($image) ? self::blankToNull($image['medium'] ?? $image['original'] ?? null) : null,
+                    imageUrl: is_array($image) ? self::safeUrl($image['medium'] ?? $image['original'] ?? null) : null,
                     contactEmail: self::blankToNull($a['contact_email'] ?? null),
                     isVirtual: ($a['location_type_preference'] ?? null) === 'virtual',
-                    virtualLocationUrl: self::blankToNull($a['virtual_location_url'] ?? null),
-                    churchCenterUrl: self::blankToNull($a['public_church_center_web_url'] ?? null),
+                    virtualLocationUrl: self::safeUrl($a['virtual_location_url'] ?? null),
+                    churchCenterUrl: self::safeUrl($a['public_church_center_web_url'] ?? null),
                     membershipsCount: (int)($a['memberships_count'] ?? 0),
                     createdAt: isset($a['created_at']) ? new DateTimeImmutable($a['created_at']) : null,
                 );
@@ -215,6 +215,20 @@ class PlanningCenterClient
     {
         $value = is_string($value) ? trim($value) : null;
         return $value === '' ? null : $value;
+    }
+
+    /**
+     * Only http(s) URLs get through. These values end up in href and src
+     * attributes on a public page, so a "javascript:" link typed into
+     * Planning Center must not become a clickable script on the church site.
+     */
+    private static function safeUrl(mixed $value): ?string
+    {
+        $value = self::blankToNull($value);
+        if ($value === null || !preg_match('#^https?://#i', $value)) {
+            return null;
+        }
+        return filter_var($value, FILTER_VALIDATE_URL) !== false ? $value : null;
     }
 
     /** Either side changing should count as a change, so take the later stamp. */

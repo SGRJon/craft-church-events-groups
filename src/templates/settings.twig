@@ -36,6 +36,19 @@
     ? envWarning|t('planning-center-sync', { example: '$PCO_SECRET' }),
 }) }}
 
+{{ forms.textField({
+  label: 'Days ahead'|t('planning-center-sync'),
+  instructions: 'How many days of upcoming events to sync. Between 7 and 730.'|t('planning-center-sync'),
+  id: 'eventDaysAhead',
+  name: 'eventDaysAhead',
+  type: 'number',
+  min: 7,
+  max: 730,
+  size: 5,
+  value: settings.eventDaysAhead,
+  errors: settings.getErrors('eventDaysAhead'),
+}) }}
+
 <hr>
 
 {{ forms.lightswitchField({

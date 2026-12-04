@@ -7,3 +7,8 @@
 - Planning Center client that reads upcoming public events (Calendar) and public groups (Groups).
 - "Use sample data" setting, with a fictional church's events and groups, for trying the plugin without a Planning Center account.
 - `planning-center-sync/preview/events` and `planning-center-sync/preview/groups` console commands that list what would sync, without changing anything.
+- Setup that creates Events and Groups sections with their fields, from Utilities → Planning Center Sync or `php craft planning-center-sync/setup`.
+- Sync that writes public events and groups into those sections, from the utility's "Sync now" button (queued) or `php craft planning-center-sync/sync` (for cron).
+- Events or groups that stop being public in Planning Center are disabled, not deleted, and re-enabled if they come back. Entries disabled or trashed by hand are left alone.
+- "Days ahead" setting for how far ahead to sync events.
+- Recent sync history on the utility page.

@@ -5,10 +5,16 @@ namespace upskillpros\pcosync;
 use Craft;
 use craft\base\Model;
 use craft\base\Plugin as BasePlugin;
+use craft\events\RegisterComponentTypesEvent;
+use craft\services\Utilities;
 use upskillpros\pcosync\api\PlanningCenterClient;
 use upskillpros\pcosync\api\transports\HttpTransport;
 use upskillpros\pcosync\api\transports\SampleTransport;
 use upskillpros\pcosync\models\Settings;
+use upskillpros\pcosync\services\SetupService;
+use upskillpros\pcosync\services\SyncService;
+use upskillpros\pcosync\utilities\SyncUtility;
+use yii\base\Event;
 
 /**
  * Planning Center Sync.
@@ -34,6 +40,16 @@ class Plugin extends BasePlugin
 
     public bool $hasCpSettings = true;
 
+    public static function config(): array
+    {
+        return [
+            'components' => [
+                'setup' => SetupService::class,
+                'sync' => SyncService::class,
+            ],
+        ];
+    }
+
     public function init(): void
     {
         parent::init();
@@ -43,6 +59,22 @@ class Plugin extends BasePlugin
         if (Craft::$app->getRequest()->getIsConsoleRequest()) {
             $this->controllerNamespace = 'upskillpros\\pcosync\\console\\controllers';
         }
+
+        Event::on(Utilities::class, Utilities::EVENT_REGISTER_UTILITIES, function(RegisterComponentTypesEvent $event) {
+            $event->types[] = SyncUtility::class;
+        });
+    }
+
+    public function getSetup(): SetupService
+    {
+        /** @var SetupService */
+        return $this->get('setup');
+    }
+
+    public function getSync(): SyncService
+    {
+        /** @var SyncService */
+        return $this->get('sync');
     }
 
     /**

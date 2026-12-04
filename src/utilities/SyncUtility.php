@@ -1,0 +1,56 @@
+<?php
+
+namespace upskillpros\pcosync\utilities;
+
+use Craft;
+use craft\base\Utility;
+use craft\helpers\DateTimeHelper;
+use upskillpros\pcosync\Plugin;
+use upskillpros\pcosync\records\RunRecord;
+
+/**
+ * Utilities → Planning Center Sync: setup, "Sync now", and recent run history.
+ *
+ * A utility rather than a top-level nav item, because church staff visit it
+ * rarely. Access is Craft's per-utility permission, so an admin can let a
+ * staff member press "Sync now" without giving them settings access.
+ */
+class SyncUtility extends Utility
+{
+    public static function id(): string
+    {
+        return 'planning-center-sync';
+    }
+
+    public static function displayName(): string
+    {
+        return 'Planning Center Sync';
+    }
+
+    public static function icon(): ?string
+    {
+        return 'calendar';
+    }
+
+    public static function contentHtml(): string
+    {
+        $plugin = Plugin::getInstance();
+
+        return Craft::$app->getView()->renderTemplate('planning-center-sync/_utility', [
+            'isSetUp' => $plugin->getSetup()->isSetUp(),
+            'settings' => $plugin->getSettings(),
+            'isAdmin' => Craft::$app->getUser()->getIsAdmin(),
+            'allowAdminChanges' => Craft::$app->getConfig()->getGeneral()->allowAdminChanges,
+            'runs' => array_map(fn(RunRecord $r) => [
+                // Stored in UTC like every Craft date column. Converted here
+                // because the Twig datetime filter reads a bare string as
+                // site-local time and would show it hours off.
+                'startedAt' => DateTimeHelper::toDateTime($r->startedAt),
+                'finished' => $r->finishedAt !== null,
+                'success' => (bool)$r->success,
+                'source' => $r->source,
+                'message' => $r->message,
+            ], RunRecord::find()->orderBy(['id' => SORT_DESC])->limit(10)->all()),
+        ]);
+    }
+}

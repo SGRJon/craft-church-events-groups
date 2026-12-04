@@ -33,6 +33,12 @@ class Settings extends Model
      */
     public bool $useSampleData = false;
 
+    /**
+     * How far ahead to sync events. Weekly services have dates generated far
+     * into the future, and nobody wants three years of Sundays as entries.
+     */
+    public int $eventDaysAhead = 180;
+
     public function getParsedAppId(): string
     {
         return self::parse($this->appId);
@@ -55,6 +61,7 @@ class Settings extends Model
             'appId' => 'Application ID',
             'secret' => 'Secret',
             'useSampleData' => 'Use sample data',
+            'eventDaysAhead' => 'Days ahead',
         ];
     }
 
@@ -63,6 +70,7 @@ class Settings extends Model
         return [
             [['appId', 'secret'], 'trim'],
             [['useSampleData'], 'boolean'],
+            [['eventDaysAhead'], 'integer', 'min' => 7, 'max' => 730],
             [['appId', 'secret'], 'validateCredential', 'skipOnEmpty' => false],
         ];
     }
