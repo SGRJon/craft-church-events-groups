@@ -3,7 +3,7 @@
 ## Unreleased
 
 ### Added
-- Plugin settings for the Planning Center Personal Access Token, with environment variable support.
+- Connect Planning Center from the utility page with Planning Center sign-in. No keys to copy, and access tokens are stored encrypted. Access renews on its own and can be disconnected at any time.
 - Planning Center client that reads upcoming public events (Calendar) and public groups (Groups).
 - "Use sample data" setting, with a fictional church's events and groups, for trying the plugin without a Planning Center account.
 - `church-events-groups/preview/events` and `church-events-groups/preview/groups` console commands that list what would sync, without changing anything.

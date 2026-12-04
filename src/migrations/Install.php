@@ -15,11 +15,16 @@ use craft\db\Table;
  *
  * churchsync_runs is a short history of sync runs, shown on the utility page.
  * It's runtime data, so it deliberately stays out of project config.
+ *
+ * churchsync_connection holds the one Planning Center connection, with both
+ * tokens encrypted by the site's security key. Never project config: that's
+ * committed to git and copied between environments.
  */
 class Install extends Migration
 {
     public const LINKS = '{{%churchsync_links}}';
     public const RUNS = '{{%churchsync_runs}}';
+    public const CONNECTION = '{{%churchsync_connection}}';
 
     public function safeUp(): bool
     {
@@ -69,6 +74,22 @@ class Install extends Migration
         ]);
         $this->createIndex(null, self::RUNS, ['startedAt'], false);
 
+        $this->createTable(self::CONNECTION, [
+            'id' => $this->primaryKey(),
+            'accessToken' => $this->text()->notNull(),
+            'refreshToken' => $this->text()->notNull(),
+            'expiresAt' => $this->dateTime()->notNull(),
+            'scope' => $this->string(255),
+            // Shown as "Connected to …". Taken from the id_token for display
+            // only; nothing trusts it for access decisions.
+            'organizationName' => $this->string(255),
+            'connectedByUserId' => $this->integer(),
+            'dateCreated' => $this->dateTime()->notNull(),
+            'dateUpdated' => $this->dateTime()->notNull(),
+            'uid' => $this->uid(),
+        ]);
+        $this->addForeignKey(null, self::CONNECTION, ['connectedByUserId'], Table::USERS, ['id'], 'SET NULL');
+
         return true;
     }
 
@@ -76,6 +97,7 @@ class Install extends Migration
     {
         $this->dropTableIfExists(self::LINKS);
         $this->dropTableIfExists(self::RUNS);
+        $this->dropTableIfExists(self::CONNECTION);
         return true;
     }
 }

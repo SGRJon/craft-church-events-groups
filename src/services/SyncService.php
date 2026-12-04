@@ -55,6 +55,10 @@ class SyncService extends Component
             throw new PlanningCenterException('The Events and Groups sections don’t exist yet. Run setup first, from Utilities → Church Events & Groups Sync.');
         }
 
+        if (!Plugin::getInstance()->getSettings()->useSampleData && !Plugin::getInstance()->getConnection()->isConnected()) {
+            throw new PlanningCenterException('This site isn’t connected to Planning Center yet. Go to Utilities → Church Events & Groups Sync and press Connect Planning Center.');
+        }
+
         $mutex = Craft::$app->getMutex();
         if (!$mutex->acquire(self::MUTEX)) {
             throw new PlanningCenterException('A sync is already running. Wait for it to finish, then try again.');
@@ -210,7 +214,10 @@ class SyncService extends Component
             $changed = true;
         }
 
-        if (!$isNew && !$changed) {
+        // $force re-saves even when every value matches: that's what the
+        // "Rewrite every entry" checkbox promises, and it's how a church
+        // regenerates entry URLs after changing the events or groups path.
+        if (!$isNew && !$changed && !$force) {
             $result->unchanged++;
         } else {
             if (!Craft::$app->getElements()->saveElement($entry)) {

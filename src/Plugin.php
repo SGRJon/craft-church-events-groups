@@ -16,6 +16,7 @@ use upskillpros\churchsync\api\PlanningCenterClient;
 use upskillpros\churchsync\api\transports\HttpTransport;
 use upskillpros\churchsync\api\transports\SampleTransport;
 use upskillpros\churchsync\models\Settings;
+use upskillpros\churchsync\services\ConnectionService;
 use upskillpros\churchsync\services\SetupService;
 use upskillpros\churchsync\services\SyncService;
 use upskillpros\churchsync\utilities\SyncUtility;
@@ -52,6 +53,7 @@ class Plugin extends BasePlugin
             'components' => [
                 'setup' => SetupService::class,
                 'sync' => SyncService::class,
+                'connection' => ConnectionService::class,
             ],
         ];
     }
@@ -102,6 +104,12 @@ class Plugin extends BasePlugin
         return $this->get('setup');
     }
 
+    public function getConnection(): ConnectionService
+    {
+        /** @var ConnectionService */
+        return $this->get('connection');
+    }
+
     public function getSync(): SyncService
     {
         /** @var SyncService */
@@ -122,7 +130,7 @@ class Plugin extends BasePlugin
 
         $transport = $settings->useSampleData
             ? new SampleTransport()
-            : new HttpTransport($settings->getParsedAppId(), $settings->getParsedSecret());
+            : new HttpTransport($this->getConnection(), $settings->apiBaseUrl);
 
         return new PlanningCenterClient($transport, $perPage ?? PlanningCenterClient::MAX_PER_PAGE);
     }

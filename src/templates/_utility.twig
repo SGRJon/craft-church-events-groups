@@ -8,7 +8,39 @@
   <p class="warning">{{ 'Sample data is on. Syncing will fill these sections with a fictional church’s events and groups. Turn it off in the plugin settings before your site goes live.'|t(handle) }}</p>
 {% endif %}
 
-<h2>{{ '1. Set up sections'|t(handle) }}</h2>
+<h2>{{ '1. Connect Planning Center'|t(handle) }}</h2>
+{% if connection %}
+  <p>
+    <strong>[CONNECTED]</strong>
+    {% if connection.organizationName %}{{ 'Connected to {org}.'|t(handle, { org: connection.organizationName }) }}{% else %}{{ 'Connected.'|t(handle) }}{% endif %}
+    {{ 'Connected on {date}{by}.'|t(handle, {
+      date: connection.connectedAt|date('short'),
+      by: connection.connectedBy ? (' ' ~ 'by {name}'|t(handle, { name: connection.connectedBy })) : '',
+    }) }}
+  </p>
+  {% if isAdmin %}
+    <form method="post" accept-charset="UTF-8">
+      {{ csrfInput() }}
+      {{ actionInput('church-events-groups/oauth/disconnect') }}
+      <button type="submit" class="btn">{{ 'Disconnect'|t(handle) }}</button>
+    </form>
+  {% endif %}
+{% else %}
+  <p><strong>[NOT CONNECTED]</strong> {{ 'Connect this site to your church’s Planning Center account. You’ll sign in to Planning Center and approve access to Calendar and Groups.'|t(handle) }}</p>
+  {% if isAdmin %}
+    <form method="post" accept-charset="UTF-8">
+      {{ csrfInput() }}
+      {{ actionInput('church-events-groups/oauth/connect') }}
+      <button type="submit" class="btn submit">{{ 'Connect Planning Center'|t(handle) }}</button>
+    </form>
+  {% else %}
+    <p>{{ 'An admin needs to connect Planning Center.'|t(handle) }}</p>
+  {% endif %}
+{% endif %}
+
+<hr>
+
+<h2>{{ '2. Set up sections'|t(handle) }}</h2>
 {% if isSetUp %}
   <p>[OK] {{ 'The Events and Groups sections exist.'|t(handle) }}</p>
 {% elseif not isAdmin %}
@@ -26,7 +58,7 @@
 
 <hr>
 
-<h2>{{ '2. Sync'|t(handle) }}</h2>
+<h2>{{ '3. Sync'|t(handle) }}</h2>
 {% if isSetUp %}
   <p>{{ 'Pulls public events and groups from Planning Center now. For automatic updates, ask your host to run this command every hour:'|t(handle) }}</p>
   <p><code>php craft church-events-groups/sync</code></p>

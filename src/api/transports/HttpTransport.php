@@ -7,14 +7,13 @@ use GuzzleHttp\Client;
 use GuzzleHttp\Exception\GuzzleException;
 use upskillpros\churchsync\api\PlanningCenterException;
 use upskillpros\churchsync\api\TransportInterface;
+use upskillpros\churchsync\services\ConnectionService;
 
 /**
- * Talks to the real Planning Center API with a Personal Access Token.
+ * Talks to the real Planning Center API with the site's OAuth connection.
  */
 class HttpTransport implements TransportInterface
 {
-    private const BASE_URL = 'https://api.planningcenteronline.com';
-
     // Planning Center rejects requests without a User-Agent it can contact.
     private const USER_AGENT = 'Church Events & Groups Sync for Craft CMS (https://upskillpros.com)';
 
@@ -29,13 +28,13 @@ class HttpTransport implements TransportInterface
     private $sleep;
 
     public function __construct(
-        private readonly string $appId,
-        private readonly string $secret,
+        private readonly ConnectionService $connection,
+        string $baseUrl = 'https://api.planningcenteronline.com',
         ?Client $http = null,
         ?callable $sleep = null,
     ) {
         $this->http = $http ?? Craft::createGuzzleClient([
-            'base_uri' => self::BASE_URL,
+            'base_uri' => rtrim($baseUrl, '/'),
             'timeout' => 30,
         ]);
         $this->sleep = $sleep ?? static fn(int $s) => sleep($s);
@@ -43,22 +42,20 @@ class HttpTransport implements TransportInterface
 
     public function get(string $app, string $path, array $query, string $apiVersion): array
     {
-        if ($this->appId === '' || $this->secret === '') {
-            throw new PlanningCenterException('Planning Center credentials are missing. Add them in Settings → Plugins → Church Events & Groups Sync.');
-        }
-
+        $token = $this->connection->getAccessToken();
+        $refreshedAfter401 = false;
         $url = sprintf('/%s/v2/%s', $app, ltrim($path, '/'));
 
         for ($attempt = 0; ; $attempt++) {
             try {
                 $response = $this->http->request('GET', $url, [
-                    'auth' => [$this->appId, $this->secret],
-                    'query' => $query,
                     'headers' => [
+                        'Authorization' => 'Bearer ' . $token,
                         'User-Agent' => self::USER_AGENT,
                         'Accept' => 'application/json',
                         'X-PCO-API-Version' => $apiVersion,
                     ],
+                    'query' => $query,
                     // Status codes are handled below so each gets a message a
                     // church admin can act on, rather than Guzzle's raw dump.
                     'http_errors' => false,
@@ -68,6 +65,14 @@ class HttpTransport implements TransportInterface
             }
 
             $status = $response->getStatusCode();
+
+            // A token can be revoked or rotated between our expiry check and
+            // this request. Renew once and retry before telling anyone.
+            if ($status === 401 && !$refreshedAfter401) {
+                $refreshedAfter401 = true;
+                $token = $this->connection->getAccessToken(true);
+                continue;
+            }
 
             if ($status === 429 && $attempt < self::MAX_RETRIES) {
                 $wait = (int)($response->getHeaderLine('Retry-After') ?: 1);
@@ -80,8 +85,8 @@ class HttpTransport implements TransportInterface
 
         return match (true) {
             $status >= 200 && $status < 300 => $this->decode((string)$response->getBody()),
-            $status === 401 => throw new PlanningCenterException("Planning Center didn't accept the Application ID and Secret. Check that both are copied correctly and that the token hasn't been revoked.", 401),
-            $status === 403 => throw new PlanningCenterException("Planning Center denied access to {$app}. Make sure the person who created the token has access to Planning Center " . ucfirst($app) . '.', 403),
+            $status === 401 => throw new PlanningCenterException('Planning Center no longer accepts this site’s connection. Go to Utilities → Church Events & Groups Sync and press Connect Planning Center again.', 401),
+            $status === 403 => throw new PlanningCenterException("Planning Center denied access to {$app}. Reconnect using a Planning Center login that has access to " . ucfirst($app) . '.', 403),
             $status === 429 => throw new PlanningCenterException('Planning Center is rate limiting requests right now. The next scheduled sync will try again.', 429),
             default => throw new PlanningCenterException("Planning Center returned an error ({$status}). Try again in a few minutes.", $status),
         };

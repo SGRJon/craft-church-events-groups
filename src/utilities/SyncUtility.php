@@ -38,6 +38,7 @@ class SyncUtility extends Utility
 
         return Craft::$app->getView()->renderTemplate('church-events-groups/_utility', [
             'isSetUp' => $plugin->getSetup()->isSetUp(),
+            'connection' => $plugin->getConnection()->status(),
             'settings' => $plugin->getSettings(),
             'isAdmin' => Craft::$app->getUser()->getIsAdmin(),
             'allowAdminChanges' => Craft::$app->getConfig()->getGeneral()->allowAdminChanges,

@@ -14,20 +14,14 @@ Church Events & Groups Sync is built by UpSkillPros and is not affiliated with o
 
 ## Setup
 
-1. In Planning Center, open **Developers** and create a Personal Access Token.
-2. Add the two values to your site's `.env` file:
-
-   ```
-   PCO_APP_ID="your application id"
-   PCO_SECRET="your secret"
-   ```
-
-3. In Craft, go to **Settings → Plugins → Church Events & Groups Sync** and enter `$PCO_APP_ID` and `$PCO_SECRET`.
-
-Enter the variable names, not the values themselves. Craft saves plugin settings in project config files, which usually go into git.
+1. Go to **Utilities → Church Events & Groups Sync** and press **Connect Planning Center**. You need to be a Craft admin.
+2. Check that the page that opens names your website, then sign in to Planning Center and approve access to Calendar and Groups. Use a Planning Center login that can see your church's Calendar and Groups.
+3. You'll land back on the utility page showing **[CONNECTED]** and your church's name.
 
 4. Make sure your Craft site's time zone (Settings → General) matches your church's. Event times are shown in that time zone.
 5. Go to **Utilities → Church Events & Groups Sync**, press **Create sections and fields**, then **Sync now**. Setup changes project config, so commit those files and deploy them like any other schema change.
+
+There's nothing to copy into `.env` and nothing goes into project config. The connection is saved in your database, encrypted with your site's security key, so each environment (local, staging, production) connects on its own. Planning Center access lasts as long as the site keeps syncing. If nothing syncs for 90 days, press **Connect Planning Center** again.
 
 ## Keeping it up to date
 
@@ -38,6 +32,14 @@ php craft church-events-groups/sync
 ```
 
 Options: `--only=events` or `--only=groups`, and `--force` to rewrite every entry even if nothing changed. The command exits non-zero if anything failed, so cron monitoring will notice.
+
+## Disconnecting
+
+Press **Disconnect** on the utility page. That cancels the site's Planning Center access and keeps every synced entry as it is. A Planning Center admin can also remove the app's access from Planning Center.
+
+## What the connect service sees
+
+Planning Center sign-in goes through a small service run by UpSkillPros at `connect.upskillpros.com`, because the plugin can't carry the secret Planning Center requires for sign-in. That service passes access keys from Planning Center straight back to your site and doesn't store them, log them, or read any church data. Your events and groups go straight from Planning Center to your site and never pass through it.
 
 ## How syncing works
 
