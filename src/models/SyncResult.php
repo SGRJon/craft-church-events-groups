@@ -30,7 +30,7 @@ final class SyncResult
             $this->disabled,
         );
         if ($this->errors) {
-            $text .= ' ' . count($this->errors) . ' could not be saved: ' . implode(' ', $this->errors);
+            $text .= ' ' . count($this->errors) . ' couldn’t be saved: ' . implode(' ', $this->errors);
         }
         return $text;
     }

@@ -96,7 +96,7 @@ class HttpTransport implements TransportInterface
     {
         $json = json_decode($body, true);
         if (!is_array($json)) {
-            throw new PlanningCenterException('Planning Center sent a response the plugin could not read. Try again in a few minutes.');
+            throw new PlanningCenterException('Planning Center sent a response the plugin couldn’t read. Try again in a few minutes.');
         }
         return $json;
     }
