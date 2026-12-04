@@ -1,0 +1,6 @@
+/vendor/
+/composer.lock
+/dev/site/
+/dev/.env
+.DS_Store
+/dev/composer.phar

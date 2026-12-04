@@ -1,0 +1,37 @@
+{# Rendered inside Craft's own settings form. Do not add a <form> tag here. #}
+{% import '_includes/forms.twig' as forms %}
+
+{% set envWarning = 'This looks like the secret itself. Craft saves plugin settings in project config files, which usually go into git. Store it in your .env file and enter the variable name here instead, for example {example}.' %}
+
+<p>
+  {{ 'Create a Personal Access Token in Planning Center under **Developers**, then add the two values to your site’s `.env` file.'|t('planning-center-sync')|md(inlineOnly=true) }}
+  <a href="https://api.planningcenteronline.com/oauth/applications" target="_blank" rel="noopener">{{ 'Open Planning Center developer settings'|t('planning-center-sync') }}</a>
+</p>
+
+{{ forms.autosuggestField({
+  label: 'Application ID'|t('planning-center-sync'),
+  instructions: 'The Application ID of your Planning Center Personal Access Token.'|t('planning-center-sync'),
+  id: 'appId',
+  name: 'appId',
+  value: settings.appId,
+  suggestEnvVars: true,
+  placeholder: '$PCO_APP_ID',
+  required: true,
+  errors: settings.getErrors('appId'),
+  warning: settings.appId and not settings.usesEnvVar('appId')
+    ? envWarning|t('planning-center-sync', { example: '$PCO_APP_ID' }),
+}) }}
+
+{{ forms.autosuggestField({
+  label: 'Secret'|t('planning-center-sync'),
+  instructions: 'The Secret of your Planning Center Personal Access Token.'|t('planning-center-sync'),
+  id: 'secret',
+  name: 'secret',
+  value: settings.secret,
+  suggestEnvVars: true,
+  placeholder: '$PCO_SECRET',
+  required: true,
+  errors: settings.getErrors('secret'),
+  warning: settings.secret and not settings.usesEnvVar('secret')
+    ? envWarning|t('planning-center-sync', { example: '$PCO_SECRET' }),
+}) }}

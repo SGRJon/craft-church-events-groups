@@ -1,0 +1,42 @@
+# Throwaway Craft 5 site for developing and testing the plugin.
+# Nothing here ships: the Plugin Store only reads the repo root and src/.
+# Run from this folder: docker compose up -d, then open http://localhost:8088
+name: pco-sync-dev
+services:
+  web:
+    image: craftcms/nginx:8.2
+    ports:
+      - "127.0.0.1:8088:8080"
+    env_file: .env
+    environment:
+      CRAFT_DB_DRIVER: mysql
+      CRAFT_DB_SERVER: db
+      CRAFT_DB_PORT: "3306"
+      CRAFT_DB_DATABASE: craft
+      CRAFT_DB_USER: craft
+      CRAFT_DB_PASSWORD: ${DB_PASSWORD}
+      CRAFT_DEV_MODE: "true"
+      CRAFT_ALLOW_ADMIN_CHANGES: "true"
+      PRIMARY_SITE_URL: http://localhost:8088
+    volumes:
+      - ./site:/app
+      - ..:/plugin
+      - ./composer.phar:/usr/local/bin/composer:ro
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: craft
+      MYSQL_USER: craft
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      retries: 20
+volumes:
+  db:
