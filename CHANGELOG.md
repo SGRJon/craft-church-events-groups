@@ -1,6 +1,6 @@
 # Release Notes for Church Events & Groups Sync
 
-## Unreleased
+## 1.0.0 - 2026-12-04
 
 ### Added
 - Connect Planning Center from the utility page with Planning Center sign-in. No keys to copy, and access tokens are stored encrypted. Access renews on its own and can be disconnected at any time.
