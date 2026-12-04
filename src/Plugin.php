@@ -5,6 +5,9 @@ namespace upskillpros\pcosync;
 use Craft;
 use craft\base\Model;
 use craft\base\Plugin as BasePlugin;
+use upskillpros\pcosync\api\PlanningCenterClient;
+use upskillpros\pcosync\api\transports\HttpTransport;
+use upskillpros\pcosync\api\transports\SampleTransport;
 use upskillpros\pcosync\models\Settings;
 
 /**
@@ -34,6 +37,31 @@ class Plugin extends BasePlugin
     public function init(): void
     {
         parent::init();
+
+        // Console commands live under console/controllers, so they're
+        // reachable as `php craft planning-center-sync/<controller>/<action>`.
+        if (Craft::$app->getRequest()->getIsConsoleRequest()) {
+            $this->controllerNamespace = 'upskillpros\\pcosync\\console\\controllers';
+        }
+    }
+
+    /**
+     * Builds a client for the current settings. Not cached as a component, so
+     * a settings change (or flipping sample mode) applies to the next call
+     * without a request boundary.
+     *
+     * @param int|null $perPage Override page size. Only the preview command
+     *   uses this, to exercise paging against the small sample data set.
+     */
+    public function getClient(?int $perPage = null): PlanningCenterClient
+    {
+        $settings = $this->getSettings();
+
+        $transport = $settings->useSampleData
+            ? new SampleTransport()
+            : new HttpTransport($settings->getParsedAppId(), $settings->getParsedSecret());
+
+        return new PlanningCenterClient($transport, $perPage ?? PlanningCenterClient::MAX_PER_PAGE);
     }
 
     protected function createSettingsModel(): ?Model

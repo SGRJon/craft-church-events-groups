@@ -1,0 +1,682 @@
+{
+  "_comment": "Fictional sample data shaped like GET /calendar/v2/event_instances?include=event (version 2026-06-22). SampleTransport slices 'data' by offset/per_page and shifts dates forward in whole weeks so the sample never goes stale.",
+  "data": [
+    {
+      "type": "EventInstance",
+      "id": "2001",
+      "attributes": {
+        "all_day_event": false,
+        "canceled": false,
+        "canceled_at": null,
+        "church_center_url": "https://riverside-example.churchcenter.com/calendar/event/2001",
+        "compact_recurrence_description": "Weekly on Sunday",
+        "created_at": "2026-09-01T15:00:00Z",
+        "ends_at": "2026-12-06T17:00:00Z",
+        "location": "Main Auditorium",
+        "name": "Sunday Worship",
+        "published_ends_at": "2026-12-06T17:00:00Z",
+        "published_starts_at": "2026-12-06T15:30:00Z",
+        "recurrence": "weekly",
+        "recurrence_description": "Weekly on Sunday",
+        "starts_at": "2026-12-06T15:30:00Z",
+        "updated_at": "2026-11-20T15:00:00Z"
+      },
+      "relationships": {
+        "event": {
+          "data": {
+            "type": "Event",
+            "id": "1001"
+          }
+        }
+      }
+    },
+    {
+      "type": "EventInstance",
+      "id": "2002",
+      "attributes": {
+        "all_day_event": false,
+        "canceled": false,
+        "canceled_at": null,
+        "church_center_url": "https://riverside-example.churchcenter.com/calendar/event/2002",
+        "compact_recurrence_description": "Weekly on Tuesday",
+        "created_at": "2026-09-01T15:00:00Z",
+        "ends_at": "2026-12-09T02:30:00Z",
+        "location": "Student Center",
+        "name": "Youth Night",
+        "published_ends_at": "2026-12-09T02:30:00Z",
+        "published_starts_at": "2026-12-09T00:30:00Z",
+        "recurrence": "weekly",
+        "recurrence_description": "Weekly on Tuesday",
+        "starts_at": "2026-12-09T00:30:00Z",
+        "updated_at": "2026-11-20T15:00:00Z"
+      },
+      "relationships": {
+        "event": {
+          "data": {
+            "type": "Event",
+            "id": "1003"
+          }
+        }
+      }
+    },
+    {
+      "type": "EventInstance",
+      "id": "2003",
+      "attributes": {
+        "all_day_event": false,
+        "canceled": false,
+        "canceled_at": null,
+        "church_center_url": "https://riverside-example.churchcenter.com/calendar/event/2003",
+        "compact_recurrence_description": "",
+        "created_at": "2026-09-01T15:00:00Z",
+        "ends_at": "2026-12-09T17:00:00Z",
+        "location": "Conference Room",
+        "name": "Staff Planning Meeting",
+        "published_ends_at": "2026-12-09T17:00:00Z",
+        "published_starts_at": "2026-12-09T16:00:00Z",
+        "recurrence": "",
+        "recurrence_description": "",
+        "starts_at": "2026-12-09T16:00:00Z",
+        "updated_at": "2026-11-20T15:00:00Z"
+      },
+      "relationships": {
+        "event": {
+          "data": {
+            "type": "Event",
+            "id": "1004"
+          }
+        }
+      }
+    },
+    {
+      "type": "EventInstance",
+      "id": "2004",
+      "attributes": {
+        "all_day_event": false,
+        "canceled": false,
+        "canceled_at": null,
+        "church_center_url": "https://riverside-example.churchcenter.com/calendar/event/2004",
+        "compact_recurrence_description": "",
+        "created_at": "2026-09-01T15:00:00Z",
+        "ends_at": "2026-12-12T15:30:00Z",
+        "location": "Fellowship Hall",
+        "name": "Men's Breakfast",
+        "published_ends_at": "2026-12-12T15:30:00Z",
+        "published_starts_at": "2026-12-12T14:00:00Z",
+        "recurrence": "",
+        "recurrence_description": "",
+        "starts_at": "2026-12-12T14:00:00Z",
+        "updated_at": "2026-11-20T15:00:00Z"
+      },
+      "relationships": {
+        "event": {
+          "data": {
+            "type": "Event",
+            "id": "1005"
+          }
+        }
+      }
+    },
+    {
+      "type": "EventInstance",
+      "id": "2005",
+      "attributes": {
+        "all_day_event": false,
+        "canceled": false,
+        "canceled_at": null,
+        "church_center_url": "https://riverside-example.churchcenter.com/calendar/event/2005",
+        "compact_recurrence_description": "",
+        "created_at": "2026-09-01T15:00:00Z",
+        "ends_at": "2026-12-12T18:00:00Z",
+        "location": "Fellowship Hall",
+        "name": "Food Pantry Saturday",
+        "published_ends_at": "2026-12-12T18:00:00Z",
+        "published_starts_at": "2026-12-12T15:00:00Z",
+        "recurrence": "",
+        "recurrence_description": "",
+        "starts_at": "2026-12-12T15:00:00Z",
+        "updated_at": "2026-11-20T15:00:00Z"
+      },
+      "relationships": {
+        "event": {
+          "data": {
+            "type": "Event",
+            "id": "1008"
+          }
+        }
+      }
+    },
+    {
+      "type": "EventInstance",
+      "id": "2006",
+      "attributes": {
+        "all_day_event": false,
+        "canceled": false,
+        "canceled_at": null,
+        "church_center_url": "https://riverside-example.churchcenter.com/calendar/event/2006",
+        "compact_recurrence_description": "Weekly on Sunday",
+        "created_at": "2026-09-01T15:00:00Z",
+        "ends_at": "2026-12-13T17:00:00Z",
+        "location": "Main Auditorium",
+        "name": "Sunday Worship",
+        "published_ends_at": "2026-12-13T17:00:00Z",
+        "published_starts_at": "2026-12-13T15:30:00Z",
+        "recurrence": "weekly",
+        "recurrence_description": "Weekly on Sunday",
+        "starts_at": "2026-12-13T15:30:00Z",
+        "updated_at": "2026-11-20T15:00:00Z"
+      },
+      "relationships": {
+        "event": {
+          "data": {
+            "type": "Event",
+            "id": "1001"
+          }
+        }
+      }
+    },
+    {
+      "type": "EventInstance",
+      "id": "2007",
+      "attributes": {
+        "all_day_event": false,
+        "canceled": false,
+        "canceled_at": null,
+        "church_center_url": "https://riverside-example.churchcenter.com/calendar/event/2007",
+        "compact_recurrence_description": "Weekly on Tuesday",
+        "created_at": "2026-09-01T15:00:00Z",
+        "ends_at": "2026-12-16T02:30:00Z",
+        "location": "Student Center",
+        "name": "Youth Night",
+        "published_ends_at": "2026-12-16T02:30:00Z",
+        "published_starts_at": "2026-12-16T00:30:00Z",
+        "recurrence": "weekly",
+        "recurrence_description": "Weekly on Tuesday",
+        "starts_at": "2026-12-16T00:30:00Z",
+        "updated_at": "2026-11-20T15:00:00Z"
+      },
+      "relationships": {
+        "event": {
+          "data": {
+            "type": "Event",
+            "id": "1003"
+          }
+        }
+      }
+    },
+    {
+      "type": "EventInstance",
+      "id": "2008",
+      "attributes": {
+        "all_day_event": false,
+        "canceled": false,
+        "canceled_at": null,
+        "church_center_url": "https://riverside-example.churchcenter.com/calendar/event/2008",
+        "compact_recurrence_description": "",
+        "created_at": "2026-09-01T15:00:00Z",
+        "ends_at": "2026-12-18T02:00:00Z",
+        "location": "Fellowship Hall",
+        "name": "Volunteer Appreciation Dinner",
+        "published_ends_at": "2026-12-18T02:00:00Z",
+        "published_starts_at": "2026-12-18T00:00:00Z",
+        "recurrence": "",
+        "recurrence_description": "",
+        "starts_at": "2026-12-18T00:00:00Z",
+        "updated_at": "2026-11-20T15:00:00Z"
+      },
+      "relationships": {
+        "event": {
+          "data": {
+            "type": "Event",
+            "id": "1007"
+          }
+        }
+      }
+    },
+    {
+      "type": "EventInstance",
+      "id": "2009",
+      "attributes": {
+        "all_day_event": false,
+        "canceled": false,
+        "canceled_at": null,
+        "church_center_url": "https://riverside-example.churchcenter.com/calendar/event/2009",
+        "compact_recurrence_description": "Weekly on Sunday",
+        "created_at": "2026-09-01T15:00:00Z",
+        "ends_at": "2026-12-20T17:00:00Z",
+        "location": "Main Auditorium",
+        "name": "Sunday Worship",
+        "published_ends_at": "2026-12-20T17:00:00Z",
+        "published_starts_at": "2026-12-20T15:30:00Z",
+        "recurrence": "weekly",
+        "recurrence_description": "Weekly on Sunday",
+        "starts_at": "2026-12-20T15:30:00Z",
+        "updated_at": "2026-11-20T15:00:00Z"
+      },
+      "relationships": {
+        "event": {
+          "data": {
+            "type": "Event",
+            "id": "1001"
+          }
+        }
+      }
+    },
+    {
+      "type": "EventInstance",
+      "id": "2010",
+      "attributes": {
+        "all_day_event": false,
+        "canceled": true,
+        "canceled_at": "2026-11-30T18:00:00Z",
+        "church_center_url": "https://riverside-example.churchcenter.com/calendar/event/2010",
+        "compact_recurrence_description": "Weekly on Tuesday",
+        "created_at": "2026-09-01T15:00:00Z",
+        "ends_at": "2026-12-23T02:30:00Z",
+        "location": "Student Center",
+        "name": "Youth Night",
+        "published_ends_at": "2026-12-23T02:30:00Z",
+        "published_starts_at": "2026-12-23T00:30:00Z",
+        "recurrence": "weekly",
+        "recurrence_description": "Weekly on Tuesday",
+        "starts_at": "2026-12-23T00:30:00Z",
+        "updated_at": "2026-11-20T15:00:00Z"
+      },
+      "relationships": {
+        "event": {
+          "data": {
+            "type": "Event",
+            "id": "1003"
+          }
+        }
+      }
+    },
+    {
+      "type": "EventInstance",
+      "id": "2011",
+      "attributes": {
+        "all_day_event": false,
+        "canceled": false,
+        "canceled_at": null,
+        "church_center_url": "https://riverside-example.churchcenter.com/calendar/event/2011",
+        "compact_recurrence_description": "",
+        "created_at": "2026-09-01T15:00:00Z",
+        "ends_at": "2026-12-25T00:00:00Z",
+        "location": "Main Auditorium",
+        "name": "Christmas Eve Candlelight Service",
+        "published_ends_at": "2026-12-25T00:00:00Z",
+        "published_starts_at": "2026-12-24T23:00:00Z",
+        "recurrence": "",
+        "recurrence_description": "",
+        "starts_at": "2026-12-24T23:00:00Z",
+        "updated_at": "2026-11-20T15:00:00Z"
+      },
+      "relationships": {
+        "event": {
+          "data": {
+            "type": "Event",
+            "id": "1002"
+          }
+        }
+      }
+    },
+    {
+      "type": "EventInstance",
+      "id": "2012",
+      "attributes": {
+        "all_day_event": false,
+        "canceled": false,
+        "canceled_at": null,
+        "church_center_url": "https://riverside-example.churchcenter.com/calendar/event/2012",
+        "compact_recurrence_description": "",
+        "created_at": "2026-09-01T15:00:00Z",
+        "ends_at": "2026-12-25T02:00:00Z",
+        "location": "Main Auditorium",
+        "name": "Christmas Eve Candlelight Service",
+        "published_ends_at": "2026-12-25T02:00:00Z",
+        "published_starts_at": "2026-12-25T01:00:00Z",
+        "recurrence": "",
+        "recurrence_description": "",
+        "starts_at": "2026-12-25T01:00:00Z",
+        "updated_at": "2026-11-20T15:00:00Z"
+      },
+      "relationships": {
+        "event": {
+          "data": {
+            "type": "Event",
+            "id": "1002"
+          }
+        }
+      }
+    },
+    {
+      "type": "EventInstance",
+      "id": "2013",
+      "attributes": {
+        "all_day_event": false,
+        "canceled": false,
+        "canceled_at": null,
+        "church_center_url": "https://riverside-example.churchcenter.com/calendar/event/2013",
+        "compact_recurrence_description": "Weekly on Sunday",
+        "created_at": "2026-09-01T15:00:00Z",
+        "ends_at": "2026-12-27T17:00:00Z",
+        "location": "Main Auditorium",
+        "name": "Sunday Worship",
+        "published_ends_at": "2026-12-27T17:00:00Z",
+        "published_starts_at": "2026-12-27T15:30:00Z",
+        "recurrence": "weekly",
+        "recurrence_description": "Weekly on Sunday",
+        "starts_at": "2026-12-27T15:30:00Z",
+        "updated_at": "2026-11-20T15:00:00Z"
+      },
+      "relationships": {
+        "event": {
+          "data": {
+            "type": "Event",
+            "id": "1001"
+          }
+        }
+      }
+    },
+    {
+      "type": "EventInstance",
+      "id": "2014",
+      "attributes": {
+        "all_day_event": true,
+        "canceled": false,
+        "canceled_at": null,
+        "church_center_url": "https://riverside-example.churchcenter.com/calendar/event/2014",
+        "compact_recurrence_description": "",
+        "created_at": "2026-09-01T15:00:00Z",
+        "ends_at": "2027-01-25T06:00:00Z",
+        "location": "Camp Cedar Ridge",
+        "name": "Winter Women's Retreat",
+        "published_ends_at": "2027-01-25T06:00:00Z",
+        "published_starts_at": "2027-01-22T06:00:00Z",
+        "recurrence": "",
+        "recurrence_description": "",
+        "starts_at": "2027-01-22T06:00:00Z",
+        "updated_at": "2026-11-20T15:00:00Z"
+      },
+      "relationships": {
+        "event": {
+          "data": {
+            "type": "Event",
+            "id": "1006"
+          }
+        }
+      }
+    }
+  ],
+  "included": [
+    {
+      "type": "Event",
+      "id": "1001",
+      "attributes": {
+        "approval_status": "A",
+        "created_at": "2026-09-01T15:00:00Z",
+        "description": "<p>Kids check-in opens 20 minutes before service. Coffee in the lobby.</p>",
+        "featured": false,
+        "image_url": "https://images.example.test/pco/sunday-worship.jpg",
+        "link_only": false,
+        "name": "Sunday Worship",
+        "percent_approved": 100,
+        "percent_rejected": 0,
+        "registration_url": null,
+        "summary": "Join us every Sunday for worship, music and teaching.",
+        "updated_at": "2026-11-20T15:00:00Z",
+        "visible_in_church_center": true
+      },
+      "relationships": {
+        "calendar": {
+          "data": {
+            "type": "Calendar",
+            "id": "1"
+          }
+        },
+        "owner": {
+          "data": {
+            "type": "Person",
+            "id": "501"
+          }
+        }
+      }
+    },
+    {
+      "type": "Event",
+      "id": "1002",
+      "attributes": {
+        "approval_status": "A",
+        "created_at": "2026-09-01T15:00:00Z",
+        "description": "<p>Three services. Childcare available for ages 0 to 4 at the 5:00 and 7:00 services.</p>",
+        "featured": true,
+        "image_url": "https://images.example.test/pco/christmas-eve.jpg",
+        "link_only": false,
+        "name": "Christmas Eve Candlelight Service",
+        "percent_approved": 100,
+        "percent_rejected": 0,
+        "registration_url": null,
+        "summary": "A candlelight service for the whole family.",
+        "updated_at": "2026-11-20T15:00:00Z",
+        "visible_in_church_center": true
+      },
+      "relationships": {
+        "calendar": {
+          "data": {
+            "type": "Calendar",
+            "id": "1"
+          }
+        },
+        "owner": {
+          "data": {
+            "type": "Person",
+            "id": "501"
+          }
+        }
+      }
+    },
+    {
+      "type": "Event",
+      "id": "1003",
+      "attributes": {
+        "approval_status": "A",
+        "created_at": "2026-09-01T15:00:00Z",
+        "description": "<p>Pizza at 6:30. Parents, pickup is at 8:30 in the north lot.</p>",
+        "featured": false,
+        "image_url": null,
+        "link_only": false,
+        "name": "Youth Night",
+        "percent_approved": 100,
+        "percent_rejected": 0,
+        "registration_url": null,
+        "summary": "Games, worship and small groups for grades 6 to 12.",
+        "updated_at": "2026-11-20T15:00:00Z",
+        "visible_in_church_center": true
+      },
+      "relationships": {
+        "calendar": {
+          "data": {
+            "type": "Calendar",
+            "id": "1"
+          }
+        },
+        "owner": {
+          "data": {
+            "type": "Person",
+            "id": "501"
+          }
+        }
+      }
+    },
+    {
+      "type": "Event",
+      "id": "1004",
+      "attributes": {
+        "approval_status": "A",
+        "created_at": "2026-09-01T15:00:00Z",
+        "description": "<p>Not public.</p>",
+        "featured": false,
+        "image_url": null,
+        "link_only": false,
+        "name": "Staff Planning Meeting",
+        "percent_approved": 100,
+        "percent_rejected": 0,
+        "registration_url": null,
+        "summary": "Internal staff meeting.",
+        "updated_at": "2026-11-20T15:00:00Z",
+        "visible_in_church_center": false
+      },
+      "relationships": {
+        "calendar": {
+          "data": {
+            "type": "Calendar",
+            "id": "1"
+          }
+        },
+        "owner": {
+          "data": {
+            "type": "Person",
+            "id": "501"
+          }
+        }
+      }
+    },
+    {
+      "type": "Event",
+      "id": "1005",
+      "attributes": {
+        "approval_status": "P",
+        "created_at": "2026-09-01T15:00:00Z",
+        "description": "<p>Pending room approval.</p>",
+        "featured": false,
+        "image_url": null,
+        "link_only": false,
+        "name": "Men's Breakfast",
+        "percent_approved": 0,
+        "percent_rejected": 0,
+        "registration_url": null,
+        "summary": "Breakfast and a short talk.",
+        "updated_at": "2026-11-20T15:00:00Z",
+        "visible_in_church_center": true
+      },
+      "relationships": {
+        "calendar": {
+          "data": {
+            "type": "Calendar",
+            "id": "1"
+          }
+        },
+        "owner": {
+          "data": {
+            "type": "Person",
+            "id": "501"
+          }
+        }
+      }
+    },
+    {
+      "type": "Event",
+      "id": "1006",
+      "attributes": {
+        "approval_status": "A",
+        "created_at": "2026-09-01T15:00:00Z",
+        "description": "<p>Registration closes January 10.</p>",
+        "featured": false,
+        "image_url": "https://images.example.test/pco/retreat.jpg",
+        "link_only": false,
+        "name": "Winter Women's Retreat",
+        "percent_approved": 100,
+        "percent_rejected": 0,
+        "registration_url": "https://riverside-example.churchcenter.com/registrations/events/77001",
+        "summary": "A weekend away at Camp Cedar Ridge.",
+        "updated_at": "2026-11-20T15:00:00Z",
+        "visible_in_church_center": true
+      },
+      "relationships": {
+        "calendar": {
+          "data": {
+            "type": "Calendar",
+            "id": "1"
+          }
+        },
+        "owner": {
+          "data": {
+            "type": "Person",
+            "id": "501"
+          }
+        }
+      }
+    },
+    {
+      "type": "Event",
+      "id": "1007",
+      "attributes": {
+        "approval_status": "A",
+        "created_at": "2026-09-01T15:00:00Z",
+        "description": "<p>Invite-only, shared by link.</p>",
+        "featured": false,
+        "image_url": null,
+        "link_only": true,
+        "name": "Volunteer Appreciation Dinner",
+        "percent_approved": 100,
+        "percent_rejected": 0,
+        "registration_url": null,
+        "summary": "A thank-you dinner for our volunteers.",
+        "updated_at": "2026-11-20T15:00:00Z",
+        "visible_in_church_center": true
+      },
+      "relationships": {
+        "calendar": {
+          "data": {
+            "type": "Calendar",
+            "id": "1"
+          }
+        },
+        "owner": {
+          "data": {
+            "type": "Person",
+            "id": "501"
+          }
+        }
+      }
+    },
+    {
+      "type": "Event",
+      "id": "1008",
+      "attributes": {
+        "approval_status": "A",
+        "created_at": "2026-09-01T15:00:00Z",
+        "description": "<p>Wear closed-toe shoes. Ages 12 and up.</p>",
+        "featured": false,
+        "image_url": null,
+        "link_only": false,
+        "name": "Food Pantry Saturday",
+        "percent_approved": 100,
+        "percent_rejected": 0,
+        "registration_url": "https://riverside-example.churchcenter.com/registrations/events/77002",
+        "summary": "Help pack and hand out groceries for neighbors.",
+        "updated_at": "2026-11-20T15:00:00Z",
+        "visible_in_church_center": true
+      },
+      "relationships": {
+        "calendar": {
+          "data": {
+            "type": "Calendar",
+            "id": "1"
+          }
+        },
+        "owner": {
+          "data": {
+            "type": "Person",
+            "id": "501"
+          }
+        }
+      }
+    }
+  ],
+  "links": {},
+  "meta": {
+    "total_count": 14,
+    "count": 14
+  }
+}

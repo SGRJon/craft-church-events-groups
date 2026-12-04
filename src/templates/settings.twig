@@ -35,3 +35,13 @@
   warning: settings.secret and not settings.usesEnvVar('secret')
     ? envWarning|t('planning-center-sync', { example: '$PCO_SECRET' }),
 }) }}
+
+<hr>
+
+{{ forms.lightswitchField({
+  label: 'Use sample data'|t('planning-center-sync'),
+  instructions: 'Show a fictional church’s events and groups instead of your Planning Center data. Useful for building templates before you have a token. Turn this off before your site goes live.'|t('planning-center-sync'),
+  id: 'useSampleData',
+  name: 'useSampleData',
+  on: settings.useSampleData,
+}) }}

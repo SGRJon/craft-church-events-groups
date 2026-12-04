@@ -1,0 +1,439 @@
+{
+  "_comment": "Fictional sample data shaped like GET /groups/v2/groups?include=group_type (version 2026-11-10). Includes private, archived and link-only groups on purpose so the client's public-only filter is exercised.",
+  "data": [
+    {
+      "type": "Group",
+      "id": "4001",
+      "attributes": {
+        "archived_at": null,
+        "chat_enabled": true,
+        "contact_email": "groups@riverside-example.test",
+        "created_at": "2026-08-15T15:00:00Z",
+        "default_event_automated_reminders_enabled": true,
+        "default_event_rsvp_guests_enabled": false,
+        "default_event_rsvps_enabled": true,
+        "description": "<p>Ages 18 to 30. We read through a book of the Bible together.</p>",
+        "description_as_plain_text": "Ages 18 to 30. We read through a book of the Bible together.",
+        "direct_messages_enabled": true,
+        "events_listed": true,
+        "events_visibility": "members",
+        "header_image": {
+          "thumbnail": "https://images.example.test/pco/groups/4001-thumb.jpg",
+          "medium": "https://images.example.test/pco/groups/4001-medium.jpg",
+          "original": "https://images.example.test/pco/groups/4001.jpg"
+        },
+        "leader_name_visible_on_public_page": true,
+        "leaders_can_search_people_database": false,
+        "location_type_preference": "physical",
+        "members_are_confidential": false,
+        "members_can_create_conversations": true,
+        "memberships_count": 18,
+        "name": "Young Adults Downtown",
+        "public_church_center_web_url": "https://riverside-example.churchcenter.com/groups/young-adults-downtown",
+        "publicly_display_meeting_schedule": true,
+        "request_event_attendance_from_leaders": false,
+        "schedule": "Thursdays at 7:00pm",
+        "virtual_location_url": null,
+        "visibility": "public"
+      },
+      "relationships": {
+        "attendance_reply_to_person": {
+          "data": null
+        },
+        "group_type": {
+          "data": {
+            "type": "GroupType",
+            "id": "301"
+          }
+        },
+        "location": {
+          "data": null
+        }
+      }
+    },
+    {
+      "type": "Group",
+      "id": "4002",
+      "attributes": {
+        "archived_at": null,
+        "chat_enabled": true,
+        "contact_email": "groups@riverside-example.test",
+        "created_at": "2026-08-15T15:00:00Z",
+        "default_event_automated_reminders_enabled": true,
+        "default_event_rsvp_guests_enabled": false,
+        "default_event_rsvps_enabled": true,
+        "description": "<p>For parents of kids under 5. Childcare provided on site.</p>",
+        "description_as_plain_text": "For parents of kids under 5. Childcare provided on site.",
+        "direct_messages_enabled": true,
+        "events_listed": true,
+        "events_visibility": "members",
+        "header_image": {
+          "thumbnail": "https://images.example.test/pco/groups/4002-thumb.jpg",
+          "medium": "https://images.example.test/pco/groups/4002-medium.jpg",
+          "original": "https://images.example.test/pco/groups/4002.jpg"
+        },
+        "leader_name_visible_on_public_page": true,
+        "leaders_can_search_people_database": false,
+        "location_type_preference": "physical",
+        "members_are_confidential": false,
+        "members_can_create_conversations": true,
+        "memberships_count": 9,
+        "name": "Parents of Littles",
+        "public_church_center_web_url": "https://riverside-example.churchcenter.com/groups/parents-of-littles",
+        "publicly_display_meeting_schedule": true,
+        "request_event_attendance_from_leaders": false,
+        "schedule": "Wednesdays at 6:30pm",
+        "virtual_location_url": null,
+        "visibility": "public"
+      },
+      "relationships": {
+        "attendance_reply_to_person": {
+          "data": null
+        },
+        "group_type": {
+          "data": {
+            "type": "GroupType",
+            "id": "301"
+          }
+        },
+        "location": {
+          "data": null
+        }
+      }
+    },
+    {
+      "type": "Group",
+      "id": "4003",
+      "attributes": {
+        "archived_at": null,
+        "chat_enabled": true,
+        "contact_email": "groups@riverside-example.test",
+        "created_at": "2026-08-15T15:00:00Z",
+        "default_event_automated_reminders_enabled": true,
+        "default_event_rsvp_guests_enabled": false,
+        "default_event_rsvps_enabled": true,
+        "description": "<p>Fifteen minutes of prayer before work, on Zoom.</p>",
+        "description_as_plain_text": "Fifteen minutes of prayer before work, on Zoom.",
+        "direct_messages_enabled": true,
+        "events_listed": true,
+        "events_visibility": "members",
+        "header_image": {},
+        "leader_name_visible_on_public_page": true,
+        "leaders_can_search_people_database": false,
+        "location_type_preference": "virtual",
+        "members_are_confidential": false,
+        "members_can_create_conversations": true,
+        "memberships_count": 24,
+        "name": "Online Morning Prayer",
+        "public_church_center_web_url": "https://riverside-example.churchcenter.com/groups/online-morning-prayer",
+        "publicly_display_meeting_schedule": true,
+        "request_event_attendance_from_leaders": false,
+        "schedule": "Weekdays at 6:45am",
+        "virtual_location_url": "https://zoom.example.test/j/123",
+        "visibility": "public"
+      },
+      "relationships": {
+        "attendance_reply_to_person": {
+          "data": null
+        },
+        "group_type": {
+          "data": {
+            "type": "GroupType",
+            "id": "301"
+          }
+        },
+        "location": {
+          "data": null
+        }
+      }
+    },
+    {
+      "type": "Group",
+      "id": "4004",
+      "attributes": {
+        "archived_at": null,
+        "chat_enabled": true,
+        "contact_email": "groups@riverside-example.test",
+        "created_at": "2026-08-15T15:00:00Z",
+        "default_event_automated_reminders_enabled": true,
+        "default_event_rsvp_guests_enabled": false,
+        "default_event_rsvps_enabled": true,
+        "description": "<p>Be the first friendly face people see on Sunday.</p>",
+        "description_as_plain_text": "Be the first friendly face people see on Sunday.",
+        "direct_messages_enabled": true,
+        "events_listed": true,
+        "events_visibility": "members",
+        "header_image": {
+          "thumbnail": "https://images.example.test/pco/groups/4004-thumb.jpg",
+          "medium": "https://images.example.test/pco/groups/4004-medium.jpg",
+          "original": "https://images.example.test/pco/groups/4004.jpg"
+        },
+        "leader_name_visible_on_public_page": true,
+        "leaders_can_search_people_database": false,
+        "location_type_preference": "physical",
+        "members_are_confidential": false,
+        "members_can_create_conversations": true,
+        "memberships_count": 31,
+        "name": "Greeting Team",
+        "public_church_center_web_url": "https://riverside-example.churchcenter.com/groups/greeting-team",
+        "publicly_display_meeting_schedule": true,
+        "request_event_attendance_from_leaders": false,
+        "schedule": "Sundays, monthly rotation",
+        "virtual_location_url": null,
+        "visibility": "public"
+      },
+      "relationships": {
+        "attendance_reply_to_person": {
+          "data": null
+        },
+        "group_type": {
+          "data": {
+            "type": "GroupType",
+            "id": "302"
+          }
+        },
+        "location": {
+          "data": null
+        }
+      }
+    },
+    {
+      "type": "Group",
+      "id": "4005",
+      "attributes": {
+        "archived_at": null,
+        "chat_enabled": true,
+        "contact_email": "groups@riverside-example.test",
+        "created_at": "2026-08-15T15:00:00Z",
+        "default_event_automated_reminders_enabled": true,
+        "default_event_rsvp_guests_enabled": false,
+        "default_event_rsvps_enabled": true,
+        "description": "<p>Private leadership group.</p>",
+        "description_as_plain_text": "Private leadership group.",
+        "direct_messages_enabled": true,
+        "events_listed": false,
+        "events_visibility": "members",
+        "header_image": {
+          "thumbnail": "https://images.example.test/pco/groups/4005-thumb.jpg",
+          "medium": "https://images.example.test/pco/groups/4005-medium.jpg",
+          "original": "https://images.example.test/pco/groups/4005.jpg"
+        },
+        "leader_name_visible_on_public_page": true,
+        "leaders_can_search_people_database": false,
+        "location_type_preference": "physical",
+        "members_are_confidential": false,
+        "members_can_create_conversations": true,
+        "memberships_count": 7,
+        "name": "Elder Board",
+        "public_church_center_web_url": null,
+        "publicly_display_meeting_schedule": true,
+        "request_event_attendance_from_leaders": false,
+        "schedule": "First Monday at 7:00pm",
+        "virtual_location_url": null,
+        "visibility": "private"
+      },
+      "relationships": {
+        "attendance_reply_to_person": {
+          "data": null
+        },
+        "group_type": {
+          "data": {
+            "type": "GroupType",
+            "id": "302"
+          }
+        },
+        "location": {
+          "data": null
+        }
+      }
+    },
+    {
+      "type": "Group",
+      "id": "4006",
+      "attributes": {
+        "archived_at": "2026-11-25T18:00:00Z",
+        "chat_enabled": true,
+        "contact_email": "groups@riverside-example.test",
+        "created_at": "2026-08-15T15:00:00Z",
+        "default_event_automated_reminders_enabled": true,
+        "default_event_rsvp_guests_enabled": false,
+        "default_event_rsvps_enabled": true,
+        "description": "<p>Ended in November.</p>",
+        "description_as_plain_text": "Ended in November.",
+        "direct_messages_enabled": true,
+        "events_listed": true,
+        "events_visibility": "members",
+        "header_image": {
+          "thumbnail": "https://images.example.test/pco/groups/4006-thumb.jpg",
+          "medium": "https://images.example.test/pco/groups/4006-medium.jpg",
+          "original": "https://images.example.test/pco/groups/4006.jpg"
+        },
+        "leader_name_visible_on_public_page": true,
+        "leaders_can_search_people_database": false,
+        "location_type_preference": "physical",
+        "members_are_confidential": false,
+        "members_can_create_conversations": true,
+        "memberships_count": 14,
+        "name": "Fall Marriage Class",
+        "public_church_center_web_url": "https://riverside-example.churchcenter.com/groups/fall-marriage-class",
+        "publicly_display_meeting_schedule": true,
+        "request_event_attendance_from_leaders": false,
+        "schedule": "Tuesdays at 7:00pm",
+        "virtual_location_url": null,
+        "visibility": "public"
+      },
+      "relationships": {
+        "attendance_reply_to_person": {
+          "data": null
+        },
+        "group_type": {
+          "data": {
+            "type": "GroupType",
+            "id": "301"
+          }
+        },
+        "location": {
+          "data": null
+        }
+      }
+    },
+    {
+      "type": "Group",
+      "id": "4007",
+      "attributes": {
+        "archived_at": null,
+        "chat_enabled": true,
+        "contact_email": "groups@riverside-example.test",
+        "created_at": "2026-08-15T15:00:00Z",
+        "default_event_automated_reminders_enabled": true,
+        "default_event_rsvp_guests_enabled": false,
+        "default_event_rsvps_enabled": true,
+        "description": "<p>Rehearsals for the Christmas Eve services. Shared by link with choir members.</p>",
+        "description_as_plain_text": "Rehearsals for the Christmas Eve services.",
+        "direct_messages_enabled": true,
+        "events_listed": false,
+        "events_visibility": "members",
+        "header_image": {
+          "thumbnail": "https://images.example.test/pco/groups/4007-thumb.jpg",
+          "medium": "https://images.example.test/pco/groups/4007-medium.jpg",
+          "original": "https://images.example.test/pco/groups/4007.jpg"
+        },
+        "leader_name_visible_on_public_page": true,
+        "leaders_can_search_people_database": false,
+        "location_type_preference": "physical",
+        "members_are_confidential": false,
+        "members_can_create_conversations": true,
+        "memberships_count": 22,
+        "name": "Christmas Choir",
+        "public_church_center_web_url": "https://riverside-example.churchcenter.com/groups/christmas-choir",
+        "publicly_display_meeting_schedule": true,
+        "request_event_attendance_from_leaders": false,
+        "schedule": "Saturdays at 10:00am",
+        "virtual_location_url": null,
+        "visibility": "link_only"
+      },
+      "relationships": {
+        "attendance_reply_to_person": {
+          "data": null
+        },
+        "group_type": {
+          "data": {
+            "type": "GroupType",
+            "id": "302"
+          }
+        },
+        "location": {
+          "data": null
+        }
+      }
+    },
+    {
+      "type": "Group",
+      "id": "4008",
+      "attributes": {
+        "archived_at": null,
+        "chat_enabled": true,
+        "contact_email": "groups@riverside-example.test",
+        "created_at": "2026-08-15T15:00:00Z",
+        "default_event_automated_reminders_enabled": true,
+        "default_event_rsvp_guests_enabled": false,
+        "default_event_rsvps_enabled": true,
+        "description": "<p>A safe place to grieve together. Newcomers welcome any week.</p>",
+        "description_as_plain_text": "A safe place to grieve together. Newcomers welcome any week.",
+        "direct_messages_enabled": true,
+        "events_listed": true,
+        "events_visibility": "members",
+        "header_image": {
+          "thumbnail": "https://images.example.test/pco/groups/4008-thumb.jpg",
+          "medium": "https://images.example.test/pco/groups/4008-medium.jpg",
+          "original": "https://images.example.test/pco/groups/4008.jpg"
+        },
+        "leader_name_visible_on_public_page": true,
+        "leaders_can_search_people_database": false,
+        "location_type_preference": "physical",
+        "members_are_confidential": false,
+        "members_can_create_conversations": true,
+        "memberships_count": 6,
+        "name": "Grief Support",
+        "public_church_center_web_url": "https://riverside-example.churchcenter.com/groups/grief-support",
+        "publicly_display_meeting_schedule": true,
+        "request_event_attendance_from_leaders": false,
+        "schedule": "Second and fourth Mondays at 7:00pm",
+        "virtual_location_url": null,
+        "visibility": "public"
+      },
+      "relationships": {
+        "attendance_reply_to_person": {
+          "data": null
+        },
+        "group_type": {
+          "data": null
+        },
+        "location": {
+          "data": null
+        }
+      }
+    }
+  ],
+  "included": [
+    {
+      "type": "GroupType",
+      "id": "301",
+      "attributes": {
+        "church_center_closed_and_full_groups_visible": false,
+        "church_center_map_visible": true,
+        "church_center_visible": true,
+        "color": "#2f7d4f",
+        "default_group_settings": "{}",
+        "description": "Weekly small groups that meet in homes.",
+        "leaders_can_enable_chat": true,
+        "name": "Small Groups",
+        "position": 1,
+        "public_church_center_web_url": "https://riverside-example.churchcenter.com/groups/small-groups"
+      },
+      "relationships": {}
+    },
+    {
+      "type": "GroupType",
+      "id": "302",
+      "attributes": {
+        "church_center_closed_and_full_groups_visible": false,
+        "church_center_map_visible": false,
+        "church_center_visible": true,
+        "color": "#7a3fb0",
+        "default_group_settings": "{}",
+        "description": "Serve teams for Sundays and outreach.",
+        "leaders_can_enable_chat": true,
+        "name": "Serve Teams",
+        "position": 2,
+        "public_church_center_web_url": "https://riverside-example.churchcenter.com/groups/serve-teams"
+      },
+      "relationships": {}
+    }
+  ],
+  "links": {},
+  "meta": {
+    "total_count": 8,
+    "count": 8
+  }
+}

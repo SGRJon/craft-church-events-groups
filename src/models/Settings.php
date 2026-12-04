@@ -26,6 +26,13 @@ class Settings extends Model
     /** Planning Center Personal Access Token "Secret", or an env var reference. */
     public string $secret = '';
 
+    /**
+     * Serve the bundled fictional church data instead of calling Planning
+     * Center. Lets a buyer (or an agency building a site before the church
+     * hands over a token) see the whole plugin working with no account.
+     */
+    public bool $useSampleData = false;
+
     public function getParsedAppId(): string
     {
         return self::parse($this->appId);
@@ -47,6 +54,7 @@ class Settings extends Model
         return [
             'appId' => 'Application ID',
             'secret' => 'Secret',
+            'useSampleData' => 'Use sample data',
         ];
     }
 
@@ -54,6 +62,7 @@ class Settings extends Model
     {
         return [
             [['appId', 'secret'], 'trim'],
+            [['useSampleData'], 'boolean'],
             [['appId', 'secret'], 'validateCredential', 'skipOnEmpty' => false],
         ];
     }
@@ -69,6 +78,11 @@ class Settings extends Model
      */
     public function validateCredential(string $attribute): void
     {
+        // Credentials aren't used in sample mode, so don't block saving on them.
+        if ($this->useSampleData) {
+            return;
+        }
+
         $raw = trim((string)$this->$attribute);
         $label = $this->getAttributeLabel($attribute);
 
