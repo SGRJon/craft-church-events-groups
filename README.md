@@ -149,7 +149,7 @@ You can rename the sections or move fields around in the layout. Don't change fi
 
 ## Support
 
-Open an issue at https://github.com/SGRJon/craft-church-events-groups/issues. Include your Craft version and anything shown under **Recent syncs**. Never post your Planning Center login or anything from your `.env` file.
+Email support@upskillpros.com, or open an issue at https://github.com/SGRJon/craft-church-events-groups/issues. Include your Craft version and anything shown under **Recent syncs**. Never send your Planning Center login or anything from your `.env` file.
 
 ## Local development
 
