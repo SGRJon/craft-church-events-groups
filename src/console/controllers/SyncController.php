@@ -1,11 +1,11 @@
 <?php
 
-namespace upskillpros\pcosync\console\controllers;
+namespace upskillpros\churchsync\console\controllers;
 
 use craft\console\Controller;
 use craft\helpers\Console;
-use upskillpros\pcosync\api\PlanningCenterException;
-use upskillpros\pcosync\Plugin;
+use upskillpros\churchsync\api\PlanningCenterException;
+use upskillpros\churchsync\Plugin;
 use yii\console\ExitCode;
 
 /**

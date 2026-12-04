@@ -1,13 +1,13 @@
 <?php
 
-namespace upskillpros\pcosync\api;
+namespace upskillpros\churchsync\api;
 
 use DateInterval;
 use DateTimeImmutable;
 use DateTimeZone;
 use Generator;
-use upskillpros\pcosync\models\EventOccurrence;
-use upskillpros\pcosync\models\PcoGroup;
+use upskillpros\churchsync\models\EventOccurrence;
+use upskillpros\churchsync\models\PcoGroup;
 
 /**
  * Reads public events and groups from Planning Center.

@@ -1,12 +1,12 @@
 <?php
 
-namespace upskillpros\pcosync\api\transports;
+namespace upskillpros\churchsync\api\transports;
 
 use DateInterval;
 use DateTimeImmutable;
 use DateTimeZone;
-use upskillpros\pcosync\api\PlanningCenterException;
-use upskillpros\pcosync\api\TransportInterface;
+use upskillpros\churchsync\api\PlanningCenterException;
+use upskillpros\churchsync\api\TransportInterface;
 
 /**
  * Serves the bundled sample-data JSON as if it were the live API.

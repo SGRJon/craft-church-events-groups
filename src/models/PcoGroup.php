@@ -1,6 +1,6 @@
 <?php
 
-namespace upskillpros\pcosync\models;
+namespace upskillpros\churchsync\models;
 
 use DateTimeImmutable;
 

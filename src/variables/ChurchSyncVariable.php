@@ -1,6 +1,6 @@
 <?php
 
-namespace upskillpros\pcosync\variables;
+namespace upskillpros\churchsync\variables;
 
 use Craft;
 use craft\elements\db\EntryQuery;
@@ -11,22 +11,22 @@ use DateTime;
 use DateTimeImmutable;
 use DateTimeInterface;
 use DateTimeZone;
-use upskillpros\pcosync\Plugin;
-use upskillpros\pcosync\services\SetupService;
+use upskillpros\churchsync\Plugin;
+use upskillpros\churchsync\services\SetupService;
 
 /**
- * craft.pcoSync in templates.
+ * craft.churchSync in templates.
  *
  * Date logic lives here, not in Twig, because it's the part that's easy to
  * get wrong: all-day end times are exclusive, multi-day events cross month
  * boundaries, and everything must be shown in the site's time zone.
  */
-class PcoSyncVariable
+class ChurchSyncVariable
 {
     /** The layout the bundled pages extend. */
     public function layout(): string
     {
-        return Plugin::getInstance()->getSettings()->layoutTemplate ?: 'planning-center-sync/_layout';
+        return Plugin::getInstance()->getSettings()->layoutTemplate ?: 'church-events-groups/_layout';
     }
 
     public function eventsUrl(): ?string

@@ -4,13 +4,13 @@
 {% set envWarning = 'This looks like the secret itself. Craft saves plugin settings in project config files, which usually go into git. Store it in your .env file and enter the variable name here instead, for example {example}.' %}
 
 <p>
-  {{ 'Create a Personal Access Token in Planning Center under **Developers**, then add the two values to your site’s `.env` file.'|t('planning-center-sync')|md(inlineOnly=true) }}
-  <a href="https://api.planningcenteronline.com/oauth/applications" target="_blank" rel="noopener">{{ 'Open Planning Center developer settings'|t('planning-center-sync') }}</a>
+  {{ 'Create a Personal Access Token in Planning Center under **Developers**, then add the two values to your site’s `.env` file.'|t('church-events-groups')|md(inlineOnly=true) }}
+  <a href="https://api.planningcenteronline.com/oauth/applications" target="_blank" rel="noopener">{{ 'Open Planning Center developer settings'|t('church-events-groups') }}</a>
 </p>
 
 {{ forms.autosuggestField({
-  label: 'Application ID'|t('planning-center-sync'),
-  instructions: 'The Application ID of your Planning Center Personal Access Token.'|t('planning-center-sync'),
+  label: 'Application ID'|t('church-events-groups'),
+  instructions: 'The Application ID of your Planning Center Personal Access Token.'|t('church-events-groups'),
   id: 'appId',
   name: 'appId',
   value: settings.appId,
@@ -19,12 +19,12 @@
   required: true,
   errors: settings.getErrors('appId'),
   warning: settings.appId and not settings.usesEnvVar('appId')
-    ? envWarning|t('planning-center-sync', { example: '$PCO_APP_ID' }),
+    ? envWarning|t('church-events-groups', { example: '$PCO_APP_ID' }),
 }) }}
 
 {{ forms.autosuggestField({
-  label: 'Secret'|t('planning-center-sync'),
-  instructions: 'The Secret of your Planning Center Personal Access Token.'|t('planning-center-sync'),
+  label: 'Secret'|t('church-events-groups'),
+  instructions: 'The Secret of your Planning Center Personal Access Token.'|t('church-events-groups'),
   id: 'secret',
   name: 'secret',
   value: settings.secret,
@@ -33,12 +33,12 @@
   required: true,
   errors: settings.getErrors('secret'),
   warning: settings.secret and not settings.usesEnvVar('secret')
-    ? envWarning|t('planning-center-sync', { example: '$PCO_SECRET' }),
+    ? envWarning|t('church-events-groups', { example: '$PCO_SECRET' }),
 }) }}
 
 {{ forms.textField({
-  label: 'Days ahead'|t('planning-center-sync'),
-  instructions: 'How many days of upcoming events to sync. Between 7 and 730.'|t('planning-center-sync'),
+  label: 'Days ahead'|t('church-events-groups'),
+  instructions: 'How many days of upcoming events to sync. Between 7 and 730.'|t('church-events-groups'),
   id: 'eventDaysAhead',
   name: 'eventDaysAhead',
   type: 'number',
@@ -51,11 +51,11 @@
 
 <hr>
 
-<h2>{{ 'Front end'|t('planning-center-sync') }}</h2>
+<h2>{{ 'Front end'|t('church-events-groups') }}</h2>
 
 {{ forms.textField({
-  label: 'Layout template'|t('planning-center-sync'),
-  instructions: 'Your site’s layout template, for example `_layout`. It needs a `content` block. Leave blank to use a simple built-in layout.'|t('planning-center-sync'),
+  label: 'Layout template'|t('church-events-groups'),
+  instructions: 'Your site’s layout template, for example `_layout`. It needs a `content` block. Leave blank to use a simple built-in layout.'|t('church-events-groups'),
   id: 'layoutTemplate',
   name: 'layoutTemplate',
   value: settings.layoutTemplate,
@@ -64,8 +64,8 @@
 }) }}
 
 {{ forms.textField({
-  label: 'Events page path'|t('planning-center-sync'),
-  instructions: 'Where the events list lives, for example `events`. Leave blank to turn the page off.'|t('planning-center-sync'),
+  label: 'Events page path'|t('church-events-groups'),
+  instructions: 'Where the events list lives, for example `events`. Leave blank to turn the page off.'|t('church-events-groups'),
   id: 'eventsPath',
   name: 'eventsPath',
   value: settings.eventsPath,
@@ -73,8 +73,8 @@
 }) }}
 
 {{ forms.textField({
-  label: 'Groups page path'|t('planning-center-sync'),
-  instructions: 'Where the groups list lives, for example `groups`. Leave blank to turn the page off.'|t('planning-center-sync'),
+  label: 'Groups page path'|t('church-events-groups'),
+  instructions: 'Where the groups list lives, for example `groups`. Leave blank to turn the page off.'|t('church-events-groups'),
   id: 'groupsPath',
   name: 'groupsPath',
   value: settings.groupsPath,
@@ -84,8 +84,8 @@
 <hr>
 
 {{ forms.lightswitchField({
-  label: 'Use sample data'|t('planning-center-sync'),
-  instructions: 'Show a fictional church’s events and groups instead of your Planning Center data. Useful for building templates before you have a token. Turn this off before your site goes live.'|t('planning-center-sync'),
+  label: 'Use sample data'|t('church-events-groups'),
+  instructions: 'Show a fictional church’s events and groups instead of your Planning Center data. Useful for building templates before you have a token. Turn this off before your site goes live.'|t('church-events-groups'),
   id: 'useSampleData',
   name: 'useSampleData',
   on: settings.useSampleData,

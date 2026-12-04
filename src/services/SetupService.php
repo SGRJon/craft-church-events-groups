@@ -1,6 +1,6 @@
 <?php
 
-namespace upskillpros\pcosync\services;
+namespace upskillpros\churchsync\services;
 
 use Craft;
 use craft\base\FieldInterface;
@@ -108,9 +108,9 @@ class SetupService extends Component
         $eventType = $this->ensureEntryType(self::EVENT_TYPE, 'Planning Center Event', 'calendar', array_map(fn($h) => $fields[$h], self::EVENT_FIELDS), $log);
         $groupType = $this->ensureEntryType(self::GROUP_TYPE, 'Planning Center Group', 'users', array_map(fn($h) => $fields[$h], self::GROUP_FIELDS), $log);
 
-        $settings = \upskillpros\pcosync\Plugin::getInstance()->getSettings();
-        $this->ensureSection(self::EVENTS_SECTION, 'Events', $eventType, ($settings->eventsPath ?: 'events') . '/{slug}', 'planning-center-sync/event', $log);
-        $this->ensureSection(self::GROUPS_SECTION, 'Groups', $groupType, ($settings->groupsPath ?: 'groups') . '/{slug}', 'planning-center-sync/group', $log);
+        $settings = \upskillpros\churchsync\Plugin::getInstance()->getSettings();
+        $this->ensureSection(self::EVENTS_SECTION, 'Events', $eventType, ($settings->eventsPath ?: 'events') . '/{slug}', 'church-events-groups/event', $log);
+        $this->ensureSection(self::GROUPS_SECTION, 'Groups', $groupType, ($settings->groupsPath ?: 'groups') . '/{slug}', 'church-events-groups/group', $log);
 
         return $log;
     }
@@ -163,7 +163,7 @@ class SetupService extends Component
             'name' => $name,
             'handle' => $handle,
             'icon' => $icon,
-            'description' => 'Created by Planning Center Sync. Entries are kept up to date automatically.',
+            'description' => 'Created by Church Events & Groups Sync. Entries are kept up to date automatically.',
         ]);
 
         $layout = new FieldLayout(['type' => Entry::class]);

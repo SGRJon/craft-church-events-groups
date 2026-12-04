@@ -1,6 +1,6 @@
 <?php
 
-namespace upskillpros\pcosync\migrations;
+namespace upskillpros\churchsync\migrations;
 
 use craft\db\Migration;
 use craft\db\Table;
@@ -8,18 +8,18 @@ use craft\db\Table;
 /**
  * Creates the plugin's two tables. Runs once, on install.
  *
- * pcosync_links ties each synced Craft entry to the Planning Center record it
+ * churchsync_links ties each synced Craft entry to the Planning Center record it
  * came from. It lives in a plugin table rather than a hidden "PCO ID" field so
  * church editors never see or accidentally edit it, and so a lookup by
  * Planning Center id is one indexed query instead of a custom-field search.
  *
- * pcosync_runs is a short history of sync runs, shown on the utility page.
+ * churchsync_runs is a short history of sync runs, shown on the utility page.
  * It's runtime data, so it deliberately stays out of project config.
  */
 class Install extends Migration
 {
-    public const LINKS = '{{%pcosync_links}}';
-    public const RUNS = '{{%pcosync_runs}}';
+    public const LINKS = '{{%churchsync_links}}';
+    public const RUNS = '{{%churchsync_runs}}';
 
     public function safeUp(): bool
     {

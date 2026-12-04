@@ -1,6 +1,6 @@
 <?php
 
-namespace upskillpros\pcosync\api;
+namespace upskillpros\churchsync\api;
 
 use RuntimeException;
 

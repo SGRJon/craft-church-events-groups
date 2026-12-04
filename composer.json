@@ -1,5 +1,5 @@
 {
-  "name": "upskillpros/craft-planning-center-sync",
+  "name": "upskillpros/craft-church-events-groups",
   "description": "Sync Planning Center Calendar events and Groups into Craft CMS entries.",
   "type": "craft-plugin",
   "version": "1.0.0",
@@ -12,9 +12,9 @@
     }
   ],
   "support": {
-    "issues": "https://github.com/SGRJon/craft-planning-center/issues",
-    "source": "https://github.com/SGRJon/craft-planning-center",
-    "docs": "https://github.com/SGRJon/craft-planning-center/blob/main/README.md"
+    "issues": "https://github.com/SGRJon/craft-church-events-groups/issues",
+    "source": "https://github.com/SGRJon/craft-church-events-groups",
+    "docs": "https://github.com/SGRJon/craft-church-events-groups/blob/main/README.md"
   },
   "require": {
     "php": "^8.2",
@@ -22,16 +22,16 @@
   },
   "autoload": {
     "psr-4": {
-      "upskillpros\\pcosync\\": "src/"
+      "upskillpros\\churchsync\\": "src/"
     }
   },
   "extra": {
-    "handle": "planning-center-sync",
-    "name": "Planning Center Sync",
-    "description": "Pull Planning Center Calendar events and Groups into Craft entries automatically.",
+    "handle": "church-events-groups",
+    "name": "Church Events & Groups Sync",
+    "description": "Works with Planning Center. Pull Calendar events and Groups into Craft entries automatically.",
     "developer": "UpSkillPros",
     "developerUrl": "https://upskillpros.com",
-    "class": "upskillpros\\pcosync\\Plugin"
+    "class": "upskillpros\\churchsync\\Plugin"
   },
   "config": {
     "allow-plugins": {

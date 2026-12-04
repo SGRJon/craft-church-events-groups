@@ -1,9 +1,9 @@
 <?php
 
-namespace upskillpros\pcosync\jobs;
+namespace upskillpros\churchsync\jobs;
 
 use craft\queue\BaseJob;
-use upskillpros\pcosync\Plugin;
+use upskillpros\churchsync\Plugin;
 
 /**
  * Runs a sync from the queue, so the "Sync now" button returns immediately

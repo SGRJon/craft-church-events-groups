@@ -1,12 +1,12 @@
 <?php
 
-namespace upskillpros\pcosync\api\transports;
+namespace upskillpros\churchsync\api\transports;
 
 use Craft;
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\GuzzleException;
-use upskillpros\pcosync\api\PlanningCenterException;
-use upskillpros\pcosync\api\TransportInterface;
+use upskillpros\churchsync\api\PlanningCenterException;
+use upskillpros\churchsync\api\TransportInterface;
 
 /**
  * Talks to the real Planning Center API with a Personal Access Token.
@@ -16,7 +16,7 @@ class HttpTransport implements TransportInterface
     private const BASE_URL = 'https://api.planningcenteronline.com';
 
     // Planning Center rejects requests without a User-Agent it can contact.
-    private const USER_AGENT = 'Planning Center Sync for Craft CMS (https://upskillpros.com)';
+    private const USER_AGENT = 'Church Events & Groups Sync for Craft CMS (https://upskillpros.com)';
 
     // Planning Center's own sample client caps 429 retries at 5. Past that the
     // church is sharing its rate limit with something busy, and waiting longer
@@ -44,7 +44,7 @@ class HttpTransport implements TransportInterface
     public function get(string $app, string $path, array $query, string $apiVersion): array
     {
         if ($this->appId === '' || $this->secret === '') {
-            throw new PlanningCenterException('Planning Center credentials are missing. Add them in Settings → Plugins → Planning Center Sync.');
+            throw new PlanningCenterException('Planning Center credentials are missing. Add them in Settings → Plugins → Church Events & Groups Sync.');
         }
 
         $url = sprintf('/%s/v2/%s', $app, ltrim($path, '/'));

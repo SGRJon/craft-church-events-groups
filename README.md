@@ -1,6 +1,8 @@
-# Planning Center Sync for Craft CMS
+# Church Events & Groups Sync for Craft CMS
 
-Pulls events from Planning Center Calendar and groups from Planning Center Groups into Craft entries, so church staff stop copying events by hand.
+Works with Planning Center. Pulls events from Planning Center Calendar and groups from Planning Center Groups into Craft entries, so church staff stop copying events by hand.
+
+Church Events & Groups Sync is built by UpSkillPros and is not affiliated with or endorsed by Planning Center.
 
 > Status: in development. Setup, sync and front-end templates work. Full docs and Plugin Store packaging are coming.
 
@@ -20,19 +22,19 @@ Pulls events from Planning Center Calendar and groups from Planning Center Group
    PCO_SECRET="your secret"
    ```
 
-3. In Craft, go to **Settings → Plugins → Planning Center Sync** and enter `$PCO_APP_ID` and `$PCO_SECRET`.
+3. In Craft, go to **Settings → Plugins → Church Events & Groups Sync** and enter `$PCO_APP_ID` and `$PCO_SECRET`.
 
 Enter the variable names, not the values themselves. Craft saves plugin settings in project config files, which usually go into git.
 
 4. Make sure your Craft site's time zone (Settings → General) matches your church's. Event times are shown in that time zone.
-5. Go to **Utilities → Planning Center Sync**, press **Create sections and fields**, then **Sync now**. Setup changes project config, so commit those files and deploy them like any other schema change.
+5. Go to **Utilities → Church Events & Groups Sync**, press **Create sections and fields**, then **Sync now**. Setup changes project config, so commit those files and deploy them like any other schema change.
 
 ## Keeping it up to date
 
 Ask your host to run this every hour:
 
 ```
-php craft planning-center-sync/sync
+php craft church-events-groups/sync
 ```
 
 Options: `--only=events` or `--only=groups`, and `--force` to rewrite every entry even if nothing changed. The command exits non-zero if anything failed, so cron monitoring will notice.
@@ -70,17 +72,17 @@ The paths come from the plugin settings. If your site already has a page at `/ev
 
 Also available: `--pco-accent-contrast`, `--pco-text`, `--pco-muted`, `--pco-border`, `--pco-surface`, `--pco-gap`, `--pco-focus`.
 
-**Change a page.** Copy any file from the plugin's `src/templates/site/` folder into your site's `templates/planning-center-sync/` folder, keeping its name. Craft uses your copy.
+**Change a page.** Copy any file from the plugin's `src/templates/site/` folder into your site's `templates/church-events-groups/` folder, keeping its name. Craft uses your copy.
 
 **Use the pieces elsewhere.** For example, the next three events on your homepage:
 
 ```twig
-{% include 'planning-center-sync/_components/event-list' with {
-  events: craft.pcoSync.upcomingEvents({ limit: 3 }).all(),
+{% include 'church-events-groups/_components/event-list' with {
+  events: craft.churchSync.upcomingEvents({ limit: 3 }).all(),
 } %}
 ```
 
-`craft.pcoSync.upcomingEvents()` takes `limit`, `featured` and `days`. `craft.pcoSync.groups()` takes `type` and `online`. Both return normal Craft entry queries.
+`craft.churchSync.upcomingEvents()` takes `limit`, `featured` and `days`. `craft.churchSync.groups()` takes `type` and `online`. Both return normal Craft entry queries.
 
 ## What counts as public
 
@@ -94,8 +96,8 @@ The plugin only pulls what a church has made public in Planning Center:
 These commands list what the plugin sees in Planning Center. They don't change anything in Craft.
 
 ```
-php craft planning-center-sync/preview/events --days=60
-php craft planning-center-sync/preview/groups
+php craft church-events-groups/preview/events --days=60
+php craft church-events-groups/preview/groups
 ```
 
 If an event is missing here, the reason is in Planning Center (hidden, pending approval, link-only or canceled), not in Craft.

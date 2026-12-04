@@ -2,7 +2,7 @@
   One group in a list.
   Params: group (Entry), headingLevel (default 3)
 #}
-{% include 'planning-center-sync/_components/styles' %}
+{% include 'church-events-groups/_components/styles' %}
 {% set h = 'h' ~ (headingLevel ?? 3) %}
 <article class="pco-card{{ group.pcoImageUrl ? ' has-image' }}">
   {% if group.pcoImageUrl %}
@@ -15,7 +15,7 @@
     <div class="pco-meta">
       {% if group.pcoGroupType %}<p>{{ group.pcoGroupType }}</p>{% endif %}
       {% if group.pcoSchedule %}<p>{{ group.pcoSchedule }}</p>{% endif %}
-      <p>{{ group.pcoIsOnline ? 'Meets online'|t('planning-center-sync') : 'Meets in person'|t('planning-center-sync') }}</p>
+      <p>{{ group.pcoIsOnline ? 'Meets online'|t('church-events-groups') : 'Meets in person'|t('church-events-groups') }}</p>
     </div>
   </div>
 </article>

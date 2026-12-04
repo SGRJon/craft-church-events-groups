@@ -1,15 +1,15 @@
 {#
   Single group page. Craft routes group entries here.
-  To customize, copy this file to templates/planning-center-sync/group.twig
+  To customize, copy this file to templates/church-events-groups/group.twig
   in your site.
 #}
-{% extends craft.pcoSync.layout %}
+{% extends craft.churchSync.layout %}
 {% block title %}{{ entry.title }} | {{ siteName }}{% endblock %}
 {% block content %}
-{% include 'planning-center-sync/_components/styles' %}
+{% include 'church-events-groups/_components/styles' %}
 <article class="pco pco-detail">
-  {% if craft.pcoSync.groupsUrl %}
-    <a class="pco-back" href="{{ craft.pcoSync.groupsUrl }}">← {{ 'All groups'|t('planning-center-sync') }}</a>
+  {% if craft.churchSync.groupsUrl %}
+    <a class="pco-back" href="{{ craft.churchSync.groupsUrl }}">← {{ 'All groups'|t('church-events-groups') }}</a>
   {% endif %}
   {% if entry.pcoImageUrl %}
     <img class="pco-detail-image" src="{{ entry.pcoImageUrl }}" alt="">
@@ -18,7 +18,7 @@
   <div class="pco-meta">
     {% if entry.pcoGroupType %}<p>{{ entry.pcoGroupType }}</p>{% endif %}
     {% if entry.pcoSchedule %}<p>{{ entry.pcoSchedule }}</p>{% endif %}
-    <p>{{ entry.pcoIsOnline ? 'Meets online'|t('planning-center-sync') : 'Meets in person'|t('planning-center-sync') }}</p>
+    <p>{{ entry.pcoIsOnline ? 'Meets online'|t('church-events-groups') : 'Meets in person'|t('church-events-groups') }}</p>
   </div>
 
   {% if entry.pcoDescription %}
@@ -27,12 +27,12 @@
 
   <div class="pco-actions">
     {% if entry.pcoChurchCenterUrl %}
-      <a class="pco-button" href="{{ entry.pcoChurchCenterUrl }}">{{ 'Learn more and join'|t('planning-center-sync') }}</a>
+      <a class="pco-button" href="{{ entry.pcoChurchCenterUrl }}">{{ 'Learn more and join'|t('church-events-groups') }}</a>
     {% endif %}
     {% if entry.pcoContactEmail %}
       {# Planning Center allows several addresses, comma-separated. Use the first. #}
       {% set email = entry.pcoContactEmail|split(',')|first|trim %}
-      <a class="pco-button is-secondary" href="mailto:{{ email }}">{{ 'Email the group leader'|t('planning-center-sync') }}</a>
+      <a class="pco-button is-secondary" href="mailto:{{ email }}">{{ 'Email the group leader'|t('church-events-groups') }}</a>
     {% endif %}
   </div>
 </article>

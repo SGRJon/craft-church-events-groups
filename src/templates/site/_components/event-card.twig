@@ -2,7 +2,7 @@
   One event in a list.
   Params: event (Entry), headingLevel (default 3)
 #}
-{% include 'planning-center-sync/_components/styles' %}
+{% include 'church-events-groups/_components/styles' %}
 {% set h = 'h' ~ (headingLevel ?? 3) %}
 <article class="pco-card{{ event.pcoImageUrl ? ' has-image' }}">
   {% if event.pcoImageUrl %}
@@ -12,10 +12,10 @@
   <div>
     <{{ h }}>
       {% if event.url %}<a href="{{ event.url }}">{{ event.title }}</a>{% else %}{{ event.title }}{% endif %}
-      {% if event.pcoFeatured %}<span class="pco-badge">{{ 'Featured'|t('planning-center-sync') }}</span>{% endif %}
+      {% if event.pcoFeatured %}<span class="pco-badge">{{ 'Featured'|t('church-events-groups') }}</span>{% endif %}
     </{{ h }}>
     <div class="pco-meta">
-      <p><time datetime="{{ craft.pcoSync.isoStart(event) }}">{{ craft.pcoSync.when(event) }}</time></p>
+      <p><time datetime="{{ craft.churchSync.isoStart(event) }}">{{ craft.churchSync.when(event) }}</time></p>
       {% if event.pcoLocation %}<p>{{ event.pcoLocation }}</p>{% endif %}
     </div>
     {% if event.pcoSummary %}<p>{{ event.pcoSummary }}</p>{% endif %}

@@ -1,6 +1,6 @@
 <?php
 
-namespace upskillpros\pcosync\models;
+namespace upskillpros\churchsync\models;
 
 /**
  * Counts from one sync of one kind (events or groups).

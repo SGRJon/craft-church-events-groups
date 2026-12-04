@@ -1,6 +1,6 @@
 <?php
 
-namespace upskillpros\pcosync\services;
+namespace upskillpros\churchsync\services;
 
 use Craft;
 use craft\elements\Entry;
@@ -10,13 +10,13 @@ use DateInterval;
 use DateTimeImmutable;
 use DateTimeZone;
 use Throwable;
-use upskillpros\pcosync\api\PlanningCenterException;
-use upskillpros\pcosync\models\EventOccurrence;
-use upskillpros\pcosync\models\PcoGroup;
-use upskillpros\pcosync\models\SyncResult;
-use upskillpros\pcosync\Plugin;
-use upskillpros\pcosync\records\LinkRecord;
-use upskillpros\pcosync\records\RunRecord;
+use upskillpros\churchsync\api\PlanningCenterException;
+use upskillpros\churchsync\models\EventOccurrence;
+use upskillpros\churchsync\models\PcoGroup;
+use upskillpros\churchsync\models\SyncResult;
+use upskillpros\churchsync\Plugin;
+use upskillpros\churchsync\records\LinkRecord;
+use upskillpros\churchsync\records\RunRecord;
 use yii\base\Component;
 
 /**
@@ -40,7 +40,7 @@ class SyncService extends Component
     public const TYPE_EVENT = 'event';
     public const TYPE_GROUP = 'group';
 
-    private const MUTEX = 'planning-center-sync';
+    private const MUTEX = 'church-events-groups';
 
     /**
      * @param string $scope "all", "events" or "groups"
@@ -52,7 +52,7 @@ class SyncService extends Component
     public function run(string $scope = 'all', bool $force = false, string $source = 'console', ?callable $progress = null): array
     {
         if (!Plugin::getInstance()->getSetup()->isSetUp()) {
-            throw new PlanningCenterException('The Events and Groups sections don’t exist yet. Run setup first, from Utilities → Planning Center Sync.');
+            throw new PlanningCenterException('The Events and Groups sections don’t exist yet. Run setup first, from Utilities → Church Events & Groups Sync.');
         }
 
         $mutex = Craft::$app->getMutex();
@@ -82,7 +82,7 @@ class SyncService extends Component
         } catch (Throwable $e) {
             $run->success = false;
             $run->message = $e instanceof PlanningCenterException ? $e->getMessage() : 'The sync stopped with an unexpected error. Details are in the Craft logs.';
-            Craft::error('Planning Center sync failed: ' . $e->getMessage() . "\n" . $e->getTraceAsString(), 'planning-center-sync');
+            Craft::error('Planning Center sync failed: ' . $e->getMessage() . "\n" . $e->getTraceAsString(), 'church-events-groups');
             throw $e;
         } finally {
             foreach ($results as $r) {

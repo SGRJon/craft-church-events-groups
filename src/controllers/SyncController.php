@@ -1,17 +1,17 @@
 <?php
 
-namespace upskillpros\pcosync\controllers;
+namespace upskillpros\churchsync\controllers;
 
 use Craft;
 use craft\web\Controller;
 use RuntimeException;
-use upskillpros\pcosync\jobs\SyncJob;
-use upskillpros\pcosync\Plugin;
-use upskillpros\pcosync\utilities\SyncUtility;
+use upskillpros\churchsync\jobs\SyncJob;
+use upskillpros\churchsync\Plugin;
+use upskillpros\churchsync\utilities\SyncUtility;
 use yii\web\Response;
 
 /**
- * Buttons on the Planning Center Sync utility page. POST only: both actions
+ * Buttons on the Church Events & Groups Sync utility page. POST only: both actions
  * change things, and a GET that changes things gets triggered by link
  * prefetchers and crawlers.
  */

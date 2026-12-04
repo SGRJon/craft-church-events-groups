@@ -1,6 +1,6 @@
 <?php
 
-namespace upskillpros\pcosync;
+namespace upskillpros\churchsync;
 
 use Craft;
 use craft\base\Model;
@@ -12,18 +12,18 @@ use craft\web\twig\variables\CraftVariable;
 use craft\web\UrlManager;
 use craft\web\View;
 use craft\services\Utilities;
-use upskillpros\pcosync\api\PlanningCenterClient;
-use upskillpros\pcosync\api\transports\HttpTransport;
-use upskillpros\pcosync\api\transports\SampleTransport;
-use upskillpros\pcosync\models\Settings;
-use upskillpros\pcosync\services\SetupService;
-use upskillpros\pcosync\services\SyncService;
-use upskillpros\pcosync\utilities\SyncUtility;
-use upskillpros\pcosync\variables\PcoSyncVariable;
+use upskillpros\churchsync\api\PlanningCenterClient;
+use upskillpros\churchsync\api\transports\HttpTransport;
+use upskillpros\churchsync\api\transports\SampleTransport;
+use upskillpros\churchsync\models\Settings;
+use upskillpros\churchsync\services\SetupService;
+use upskillpros\churchsync\services\SyncService;
+use upskillpros\churchsync\utilities\SyncUtility;
+use upskillpros\churchsync\variables\ChurchSyncVariable;
 use yii\base\Event;
 
 /**
- * Planning Center Sync.
+ * Church Events & Groups Sync.
  *
  * Step 1 is deliberately thin: the plugin installs, exposes a settings screen
  * for the Planning Center credentials, and nothing else. Sync services, the
@@ -61,26 +61,26 @@ class Plugin extends BasePlugin
         parent::init();
 
         // Console commands live under console/controllers, so they're
-        // reachable as `php craft planning-center-sync/<controller>/<action>`.
+        // reachable as `php craft church-events-groups/<controller>/<action>`.
         if (Craft::$app->getRequest()->getIsConsoleRequest()) {
-            $this->controllerNamespace = 'upskillpros\\pcosync\\console\\controllers';
+            $this->controllerNamespace = 'upskillpros\\churchsync\\console\\controllers';
         }
 
         Event::on(Utilities::class, Utilities::EVENT_REGISTER_UTILITIES, function(RegisterComponentTypesEvent $event) {
             $event->types[] = SyncUtility::class;
         });
 
-        // Front-end templates live under the "planning-center-sync/" prefix.
+        // Front-end templates live under the "church-events-groups/" prefix.
         // Craft checks the site's own templates folder first, so a church
         // overrides any of them by copying the file, never by editing ours.
         Event::on(View::class, View::EVENT_REGISTER_SITE_TEMPLATE_ROOTS, function(RegisterTemplateRootsEvent $event) {
-            $event->roots['planning-center-sync'] = __DIR__ . '/templates/site';
+            $event->roots['church-events-groups'] = __DIR__ . '/templates/site';
         });
 
         Event::on(CraftVariable::class, CraftVariable::EVENT_INIT, function(\yii\base\Event $event) {
             /** @var CraftVariable $variable */
             $variable = $event->sender;
-            $variable->set('pcoSync', PcoSyncVariable::class);
+            $variable->set('churchSync', ChurchSyncVariable::class);
         });
 
         // Listing pages. Craft matches entry URIs before these rules, so a
@@ -88,10 +88,10 @@ class Plugin extends BasePlugin
         Event::on(UrlManager::class, UrlManager::EVENT_REGISTER_SITE_URL_RULES, function(RegisterUrlRulesEvent $event) {
             $settings = $this->getSettings();
             if ($settings->eventsPath !== '') {
-                $event->rules[$settings->eventsPath] = ['template' => 'planning-center-sync/events'];
+                $event->rules[$settings->eventsPath] = ['template' => 'church-events-groups/events'];
             }
             if ($settings->groupsPath !== '') {
-                $event->rules[$settings->groupsPath] = ['template' => 'planning-center-sync/groups'];
+                $event->rules[$settings->groupsPath] = ['template' => 'church-events-groups/groups'];
             }
         });
     }
@@ -134,7 +134,7 @@ class Plugin extends BasePlugin
 
     protected function settingsHtml(): ?string
     {
-        return Craft::$app->getView()->renderTemplate('planning-center-sync/settings', [
+        return Craft::$app->getView()->renderTemplate('church-events-groups/settings', [
             'settings' => $this->getSettings(),
         ]);
     }

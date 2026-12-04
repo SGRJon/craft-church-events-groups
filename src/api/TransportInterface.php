@@ -1,6 +1,6 @@
 <?php
 
-namespace upskillpros\pcosync\api;
+namespace upskillpros\churchsync\api;
 
 /**
  * One GET against one Planning Center app, returning the decoded JSON:API body.

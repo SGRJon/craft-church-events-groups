@@ -1,26 +1,26 @@
 {#
   Single event page. Craft routes event entries here.
-  To customize, copy this file to templates/planning-center-sync/event.twig
+  To customize, copy this file to templates/church-events-groups/event.twig
   in your site. Craft uses your copy instead of this one.
 #}
-{% extends craft.pcoSync.layout %}
+{% extends craft.churchSync.layout %}
 {% block title %}{{ entry.title }} | {{ siteName }}{% endblock %}
 {% block content %}
-{% include 'planning-center-sync/_components/styles' %}
+{% include 'church-events-groups/_components/styles' %}
 <article class="pco pco-detail">
-  {% if craft.pcoSync.eventsUrl %}
-    <a class="pco-back" href="{{ craft.pcoSync.eventsUrl }}">← {{ 'All events'|t('planning-center-sync') }}</a>
+  {% if craft.churchSync.eventsUrl %}
+    <a class="pco-back" href="{{ craft.churchSync.eventsUrl }}">← {{ 'All events'|t('church-events-groups') }}</a>
   {% endif %}
   {% if entry.pcoImageUrl %}
     <img class="pco-detail-image" src="{{ entry.pcoImageUrl }}" alt="">
   {% endif %}
   <h1>
     {{ entry.title }}
-    {% if entry.pcoFeatured %}<span class="pco-badge">{{ 'Featured'|t('planning-center-sync') }}</span>{% endif %}
+    {% if entry.pcoFeatured %}<span class="pco-badge">{{ 'Featured'|t('church-events-groups') }}</span>{% endif %}
   </h1>
   <div class="pco-meta">
-    <p><time datetime="{{ craft.pcoSync.isoStart(entry) }}">{{ craft.pcoSync.when(entry) }}</time></p>
-    {% if entry.pcoRecurrence %}<p>{{ 'Repeats:'|t('planning-center-sync') }} {{ entry.pcoRecurrence }}</p>{% endif %}
+    <p><time datetime="{{ craft.churchSync.isoStart(entry) }}">{{ craft.churchSync.when(entry) }}</time></p>
+    {% if entry.pcoRecurrence %}<p>{{ 'Repeats:'|t('church-events-groups') }} {{ entry.pcoRecurrence }}</p>{% endif %}
     {% if entry.pcoLocation %}<p>{{ entry.pcoLocation }}</p>{% endif %}
   </div>
 
@@ -35,10 +35,10 @@
   {% if entry.pcoRegistrationUrl or entry.pcoChurchCenterUrl %}
     <div class="pco-actions">
       {% if entry.pcoRegistrationUrl %}
-        <a class="pco-button" href="{{ entry.pcoRegistrationUrl }}">{{ 'Register'|t('planning-center-sync') }}<span class="pco-visually-hidden"> {{ 'for'|t('planning-center-sync') }} {{ entry.title }}</span></a>
+        <a class="pco-button" href="{{ entry.pcoRegistrationUrl }}">{{ 'Register'|t('church-events-groups') }}<span class="pco-visually-hidden"> {{ 'for'|t('church-events-groups') }} {{ entry.title }}</span></a>
       {% endif %}
       {% if entry.pcoChurchCenterUrl %}
-        <a class="pco-button is-secondary" href="{{ entry.pcoChurchCenterUrl }}">{{ 'View in Church Center'|t('planning-center-sync') }}</a>
+        <a class="pco-button is-secondary" href="{{ entry.pcoChurchCenterUrl }}">{{ 'View in Church Center'|t('church-events-groups') }}</a>
       {% endif %}
     </div>
   {% endif %}

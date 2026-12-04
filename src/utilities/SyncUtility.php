@@ -1,15 +1,15 @@
 <?php
 
-namespace upskillpros\pcosync\utilities;
+namespace upskillpros\churchsync\utilities;
 
 use Craft;
 use craft\base\Utility;
 use craft\helpers\DateTimeHelper;
-use upskillpros\pcosync\Plugin;
-use upskillpros\pcosync\records\RunRecord;
+use upskillpros\churchsync\Plugin;
+use upskillpros\churchsync\records\RunRecord;
 
 /**
- * Utilities → Planning Center Sync: setup, "Sync now", and recent run history.
+ * Utilities → Church Events & Groups Sync: setup, "Sync now", and recent run history.
  *
  * A utility rather than a top-level nav item, because church staff visit it
  * rarely. Access is Craft's per-utility permission, so an admin can let a
@@ -19,12 +19,12 @@ class SyncUtility extends Utility
 {
     public static function id(): string
     {
-        return 'planning-center-sync';
+        return 'church-events-groups';
     }
 
     public static function displayName(): string
     {
-        return 'Planning Center Sync';
+        return 'Church Events & Groups Sync';
     }
 
     public static function icon(): ?string
@@ -36,7 +36,7 @@ class SyncUtility extends Utility
     {
         $plugin = Plugin::getInstance();
 
-        return Craft::$app->getView()->renderTemplate('planning-center-sync/_utility', [
+        return Craft::$app->getView()->renderTemplate('church-events-groups/_utility', [
             'isSetUp' => $plugin->getSetup()->isSetUp(),
             'settings' => $plugin->getSettings(),
             'isAdmin' => Craft::$app->getUser()->getIsAdmin(),

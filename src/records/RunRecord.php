@@ -1,9 +1,9 @@
 <?php
 
-namespace upskillpros\pcosync\records;
+namespace upskillpros\churchsync\records;
 
 use craft\db\ActiveRecord;
-use upskillpros\pcosync\migrations\Install;
+use upskillpros\churchsync\migrations\Install;
 
 /**
  * @property int $id
